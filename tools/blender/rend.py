@@ -1,0 +1,12 @@
+from edel import *
+# schnelle Ansicht der fertigen Dateien
+def lade(pf,teil):
+    d=open(pf,'rb').read();l=int.from_bytes(d[:4],'little');k=json.loads(d[4:4+l]);t=k['teile'][teil];o=4+l+t['o'];n=t['n'];P=np.frombuffer(d,'<u2',n*3,o).reshape(-1,3)/65535*t['S']+t['lo'];o+=n*6;o+=-(n*6)%4;o+=n*3+(-(n*3)%4);U=np.frombuffer(d,'<u2',n*2,o).reshape(-1,2)/65535;o+=n*4;I=np.frombuffer(d,'<u4' if t['big'] else '<u2',t['i'],o).reshape(-1,3);return P,U,I
+leer();s=bpy.context.scene;s.render.resolution_x=1400;s.render.resolution_y=700;s.cycles.samples=24;w=s.world;w.use_nodes=True;w.node_tree.nodes['Background'].inputs[0].default_value=(.75,.8,.9,1)
+for a in sys.argv[2:]:
+    pf,teil,tx,dx,dy,rz=a.split(',');P,U,I=lade('/home/claude/sniper/assets/models/'+pf+'.bin',teil);P=np.stack([P[:,0],-P[:,2],P[:,1]],1);me=bpy.data.meshes.new('m');me.from_pydata(P.tolist(),[],I.tolist());uvl=me.uv_layers.new();uvl.data.foreach_set('uv',U[I.ravel()].astype('f4').ravel());o=bpy.data.objects.new('o',me);s.collection.objects.link(o);o.location=(float(dx),float(dy),0);o.rotation_euler.z=math.radians(float(rz))
+    for p in me.polygons:p.use_smooth=True
+    m=bpy.data.materials.new('m');m.use_nodes=True;N=m.node_tree.nodes;L_=m.node_tree.links;b=N['Principled BSDF'];from PIL import Image
+    Image.open('/home/claude/sniper/assets/tex/'+tx+'.webp').convert('RGB').save('/tmp/t/tx_'+tx+'.png');Image.open('/home/claude/sniper/assets/tex/'+tx+'_r.webp').convert('RGB').save('/tmp/t/tx_'+tx+'_r.png')
+    t=N.new('ShaderNodeTexImage');t.image=bpy.data.images.load('/tmp/t/tx_'+tx+'.png');L_.new(t.outputs[0],b.inputs['Base Color']);q=N.new('ShaderNodeTexImage');q.image=bpy.data.images.load('/tmp/t/tx_'+tx+'_r.png');q.image.colorspace_settings.name='Non-Color';sp=N.new('ShaderNodeSeparateColor');L_.new(q.outputs[0],sp.inputs[0]);L_.new(sp.outputs[1],b.inputs['Roughness']);L_.new(sp.outputs[2],b.inputs['Metallic']);me.materials.append(m)
+bpy.ops.mesh.primitive_plane_add(size=60);l=bpy.data.lights.new('s','SUN');l.energy=3.5;l.angle=.02;lo=bpy.data.objects.new('s',l);lo.rotation_euler=(.8,.2,.6);s.collection.objects.link(lo);c=bpy.data.cameras.new('c');c.lens=38;co=bpy.data.objects.new('c',c);s.collection.objects.link(co);s.camera=co;v=[float(x) for x in sys.argv[1].split(',')];co.location=v[:3];co.rotation_euler=(Vector(v[3:])-Vector(v[:3])).to_track_quat('-Z','Y').to_euler();s.render.filepath='/tmp/t/s.jpg';s.render.image_settings.file_format='JPEG';bpy.ops.render.render(write_still=True)

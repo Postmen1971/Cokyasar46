@@ -1,6 +1,7 @@
 // Gebäude, Fahrzeuge, Anlagen und die Einsatzorte
 import * as T from 'three';
 import {std,patch,tex,rng,lerp,clamp,natureParts,noise} from './world.js';
+import {fahrzeug,wrack} from './blender.js';
 import {gpSite} from './stadt.js';
 import {mergeVertices} from './../lib/utils/BufferGeometryUtils.js';
 const C=h=>new T.Color(h);let M=null;
@@ -75,12 +76,12 @@ class Site{constructor(w,m){this.w=w;this.m=m;this.r=rng(m.seed+77);this.b=new B
   done(){this.b.flush(this.w.scene);for(const[x,y,z,a]of this.S.lamps.slice(0,this.w.q>1?5:3)){const L=new T.SpotLight('#ffdca0',160,46,.72,.6,1.6);L.position.set(x,y,z);L.target.position.set(x+Math.cos(a)*9,y-7,z+Math.sin(a)*9);this.w.scene.add(L,L.target)}}
 }
 /* ---- Fahrzeuge ---- */
-export function vehicle(kind='truck',col='#6d7257'){const b=new Builder,G=new T.Group,F=frame(0,0,0,0),I=new T.Matrix4,DK='#2b2c28',K2=C(col).multiplyScalar(.8);
+export function vehicle(kind='truck',col='#6d7257'){if(!vehicle.rad){const f=kind==='car'?wrack():fahrzeug(kind);if(f)return f}const b=new Builder,G=new T.Group,F=frame(0,0,0,0),I=new T.Matrix4,DK='#2b2c28',K2=C(col).multiplyScalar(.8);
   // Seitenriss als Körper; wf macht die Seiten je nach Höhe schräg
   const hull=(pts,w,mat,c,wf,bv=.035)=>{const s=new T.Shape(pts.map(p=>new T.Vector2(...p))),g=new T.ExtrudeGeometry(s,{depth:w-2*bv,bevelEnabled:true,bevelSize:bv,bevelThickness:bv,bevelSegments:2});g.translate(0,0,-w/2+bv);if(wf){const P=g.attributes.position;for(let i=0;i<P.count;i++)P.setZ(i,P.getZ(i)*wf(P.getY(i),P.getX(i)));g.computeVertexNormals()}b.geo(mat,g,I,c)};
   const cyl=(m,x,y,z,r,l,c,ax='z',n=14)=>{const g=new T.CylinderGeometry(r,r,l,n);if(ax==='z')g.rotateX(Math.PI/2);if(ax==='x')g.rotateZ(Math.PI/2);b.geo(m,g,new T.Matrix4().setPosition(x,y,z),c)};
   const pane=(q,s,m='glass',c='#fff')=>b.quad(m,...(s>0?q:[q[1],q[0],q[3],q[2]]),C(c),[0,0,1,0,1,1,0,1]);
-  const wheel=(x,z,R,W)=>{const o=Math.sign(z),p=[[R*.30,-W*.30],[R*.55,-W*.46],[R*.60,-W/2],[R*.86,-W/2],[R*.97,-W*.40],[R,-W*.22],[R,W*.22],[R*.97,W*.40],[R*.86,W/2],[R*.60,W/2],[R*.55,W*.46],[R*.30,W*.30]].map(q=>new T.Vector2(...q)),g=new T.LatheGeometry(p,24);g.rotateX(Math.PI/2);b.geo('rubber',g,new T.Matrix4().setPosition(x,R,z),'#54544f');cyl('paint',x,R,z+o*W*.16,R*.56,W*.5,K2,'z',20);cyl('paint',x,R,z+o*W*.42,R*.24,W*.2,col);for(let i=0;i<8;i++){const a=i/8*6.283;cyl('steel',x+Math.cos(a)*R*.4,R+Math.sin(a)*R*.4,z+o*W*.42,R*.045,.03,'#8a8b80','z',6)}
+  const wheel=(x,z,R,W)=>{if(vehicle.rad){vehicle.rad.push([x,z,R,W]);return}const o=Math.sign(z),p=[[R*.30,-W*.30],[R*.55,-W*.46],[R*.60,-W/2],[R*.86,-W/2],[R*.97,-W*.40],[R,-W*.22],[R,W*.22],[R*.97,W*.40],[R*.86,W/2],[R*.60,W/2],[R*.55,W*.46],[R*.30,W*.30]].map(q=>new T.Vector2(...q)),g=new T.LatheGeometry(p,24);g.rotateX(Math.PI/2);b.geo('rubber',g,new T.Matrix4().setPosition(x,R,z),'#54544f');cyl('paint',x,R,z+o*W*.16,R*.56,W*.5,K2,'z',20);cyl('paint',x,R,z+o*W*.42,R*.24,W*.2,col);for(let i=0;i<8;i++){const a=i/8*6.283;cyl('steel',x+Math.cos(a)*R*.4,R+Math.sin(a)*R*.4,z+o*W*.42,R*.045,.03,'#8a8b80','z',6)}
     for(let i=0;i<22;i++)for(const e of[-1,1]){const a=(i+(e>0?.5:0))/22*6.283,m=new T.Matrix4().compose(new T.Vector3(x+Math.cos(a)*R,R+Math.sin(a)*R,z+e*W*.25),new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),a),new T.Vector3(1,1,1));b.geo('rubber',new T.BoxGeometry(.045,R*.13,W*.44),m,'#3c3c39')}};
   const lamp=(x,y,s,z)=>{b.box('steel',F,x-.12,x,y-.13,y+.13,s*z-.15,s*z+.15,DK);const g=new T.SphereGeometry(.095,12,6,0,6.3,0,1.2);g.rotateZ(-Math.PI/2);b.geo('steel',g,new T.Matrix4().setPosition(x-.05,y,s*z),'#dfe2dc');for(const q of[-.07,.07])b.box('steel',F,x+.05,x+.07,y-.13,y+.13,s*z+q-.008,s*z+q+.008,DK)};
   const seam=(x0,x1,y0,y1,z,s)=>{for(const[a,c,d,e]of[[x0,x1,y0,y0+.018],[x0,x1,y1-.018,y1],[x0,x0+.018,y0,y1],[x1-.018,x1,y0,y1]])b.box('steel',F,a,c,d,e,s*z-.006,s*z+.006,'#20211d');b.box('steel',F,x0+.07,x0+.22,(y0+y1)/2,(y0+y1)/2+.03,s*z-.03,s*z+.03,DK)};

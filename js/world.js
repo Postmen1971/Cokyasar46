@@ -60,7 +60,8 @@ export class Hash{constructor(s){this.s=s;this.m=new Map}add(x,z,r,o){const s=th
   near(x,z,r,f){const s=this.s,seen=r>s?new Set:null;for(let i=Math.floor((x-r)/s);i<=Math.floor((x+r)/s);i++)for(let j=Math.floor((z-r)/s);j<=Math.floor((z+r)/s);j++){const a=this.m.get(i*73856+j);if(a)for(const o of a){if(seen){if(seen.has(o))continue;seen.add(o)}f(o)}}}}
 
 let nature=null,skyInfo=null;
-export async function loadShared(){const L=new GLTFLoader();const G=x=>new GLTFLoader().loadAsync('assets/models/'+x+'.glb'),[n,s,k]=await Promise.all([L.loadAsync('assets/models/nature.glb'),Promise.all(['sm002','sm005','sm004','sm022','arme','anim'].map(G)),fetch('assets/sky/sky.json').then(r=>r.json())]);skyInfo=k;nature={};
+import {ladeBL} from './blender.js';
+export async function loadShared(){const bl=Promise.all(['f_truck','f_jeep','f_panzer','f_rad','a_0','a_1','a_2','g_sturm'].map(ladeBL));const L=new GLTFLoader();const G=x=>new GLTFLoader().loadAsync('assets/models/'+x+'.glb'),[n,s,k,bw]=await Promise.all([L.loadAsync('assets/models/nature.glb'),Promise.all(['sm002','sm005','sm004','sm022','arme','anim'].map(G)),fetch('assets/sky/sky.json').then(r=>r.json()),fetch('assets/models/bewegung.json').then(r=>r.json())]);s.bew=bw;await bl;skyInfo=k;nature={};
   n.scene.updateMatrixWorld(true);n.scene.traverse(o=>{if(o.isMesh){let q=o;while(q.parent&&!q.name.match(/^(pine|fir|sap|log|stump|grass|fern|ruin)/))q=q.parent;const g=o.geometry.clone();
     const P=g.attributes.position,a=new Float32Array(P.count*3),v=new T.Vector3;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);v.toArray(a,i*3)}g.setAttribute('position',new T.BufferAttribute(a,3));g.computeBoundingSphere();g.computeBoundingBox();const nm=q.name.replace(/_\d+$/,'');(nature[nm]=nature[nm]||[]).push({g,mat:o.material.name})}});return s}
 export const natureParts=n=>nature[n];
@@ -155,7 +156,7 @@ ww=vW;ww*=vec3(cA.g,cB.g,cC.g)*1.2+.25;ww=pow(max(ww,0.),vec3(2.4));ww/=ww.x+ww.
     for(const p of this.plats){if(Math.abs(d.y)<1e-5)continue;const t=((p.y+p.y2)/2-o.y)/d.y;if(t>0&&t<best){const x=o.x+d.x*t-p.x,z=o.z+d.z*t-p.z;if(Math.abs(x*p.c+z*p.s)<p.w&&Math.abs(-x*p.s+z*p.c)<p.d){best=t;hit={kind:'wand'}}}}
     return hit?{t:best,x:o.x+d.x*best,y:o.y+d.y*best,z:o.z+d.z*best,kind:hit.kind||'holz',b:hit}:null}
   sees(a,b){const d=new T.Vector3().subVectors(b,a),l=d.length();d.multiplyScalar(1/l);const h=this.ray(a,d,l-.3);return !h}
-  update(dt,p,eye=p){U.time.value+=dt;this.updateTrees(p);this.updateGrass(p);if(this.fx)this.fx.material.uniforms.c.value.copy(eye)}
+  update(dt,p,eye=p){U.time.value+=dt;this.updateTrees(p);this.autos?.stell(p);this.updateGrass(p);if(this.fx)this.fx.material.uniforms.c.value.copy(eye)}
   dispose(){FS.farO.value=0;this.farL?.shadow.map?.dispose();this.sun?.shadow.map?.dispose();this.scene.traverse(o=>{if(o.isInstancedMesh){o.dispose();if(!o.userData.keep)o.geometry.dispose()}else if(o.isMesh&&!o.isSkinnedMesh&&o.geometry&&!o.userData.keep)o.geometry.dispose()});this.envRT?.dispose();this.skyT?.dispose();this.scene.traverse(o=>{if(o.isMesh&&o.material){if(o.material.alphaMap)o.material.alphaMap.dispose();if(o.userData.k){o.material.map?.dispose();o.material.dispose()}}})}
 }
 function cyl(o,d,b){const y1=b.y1??1e3,ox=o.x-b.x,oz=o.z-b.z,A=d.x*d.x+d.z*d.z;if(A<1e-9)return null;const B=ox*d.x+oz*d.z,C=ox*ox+oz*oz-b.r*b.r,D=B*B-A*C;if(D<0)return null;const t=(-B-Math.sqrt(D))/A,y=o.y+d.y*t;return y<y1&&y>(b.y0??-1e3)?t:null}

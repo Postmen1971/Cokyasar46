@@ -40,6 +40,8 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 - `js/gun.js` Gewehr und Arme, `js/sound.js` Geräusche und Funk
 - `js/data.js` Aufträge, Dienstgrade, Ausrüstung
 - `js/game.js` Spielablauf, Steuerung, Anzeige
+- `js/blender.js` lädt die in Blender gebauten Fahrzeuge, Autos und Waffen; `assets/models/bewegung.json` enthält Gang, Anschlag und simulierte Stürze der Soldaten
+- `tools/blender/` Werkstatt für Blender 5.3 (`pip install bpy`): Kanten runden, Schatten und Abnutzung backen, Körperphysik für Stürze
 - `tools/` Skripte, mit denen Texturen und Modelle aufbereitet wurden
 
 ## Verwendetes Material
