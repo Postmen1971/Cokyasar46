@@ -10,6 +10,8 @@ export const sfx={
   shot(sd,heavy){if(!ok())return;const t=A.currentTime;if(sd){noise(t,.16,'bandpass',1500,500,.55,{r:.12});tone(t,.09,'sine',150,55,.4);noise(t+.03,.05,'highpass',4000,3000,.12)}else{const k=heavy?1.25:1;noise(t,.05,'highpass',2600,1200,.9*k,{r:.5});noise(t,.34,'lowpass',3800/k,160,1.1*k,{r:1});tone(t,.26,'sine',130/k,34,1*k);noise(t+.05,1.4,'lowpass',700,90,.3*k,{r:.8})}},
   bolt(){if(!ok())return;const t=A.currentTime;[[0,2200],[.17,1500],[.38,1700],[.52,2600]].forEach(([d,f])=>{noise(t+d,.045,'bandpass',f,f*.7,.3,{q:3});tone(t+d,.03,'square',f*.3,f*.2,.03)})},
   mag(){if(!ok())return;const t=A.currentTime;[[.1,1100],[.75,900],[1.25,1500],[1.32,2300]].forEach(([d,f])=>noise(t+d,.06,'bandpass',f,f*.6,.35,{q:2.5}))},
+  messer(){if(!ok())return;const t=A.currentTime;noise(t+.08,.16,'bandpass',900,3600,.28,{q:1.2,a:.05})},
+  wurf(){if(!ok())return;noise(A.currentTime,.2,'bandpass',500,1500,.22,{q:1,a:.05})},
   click(){ok()&&noise(A.currentTime,.03,'bandpass',2600,2200,.22,{q:4})},
   ui(){if(ok())noise(A.currentTime,.025,'bandpass',1800,1500,.12,{q:5})},
   far(d,p,big){if(!ok())return;const g=Math.min(.7,16/(d+14))*(big?1.6:1),t=A.currentTime+Math.min(.5,d/680);noise(t,.18,'lowpass',2600*Math.exp(-d/160)+240,140,g,{p,r:.8});tone(t,.1,'sine',150,60,g*.5,{p})},

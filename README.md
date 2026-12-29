@@ -21,13 +21,14 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | Shift | rennen, im Zielfernrohr Atem anhalten |
 | C / X | ducken / hinlegen |
 | Leertaste | springen |
+| V / G | Messer / Handgranate |
 | Maus links / rechts | schießen / Zielfernrohr |
 | Mausrad | Vergrößerung |
 | R, B, M, E | nachladen, Fernglas, Karte, benutzen |
 | N / T | Nachtsicht / Wärmebild |
 | Esc | Pause |
 
-Handy und Tablet: links laufen, rechts umsehen, Knöpfe am rechten Rand.
+Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen, Knöpfe am rechten Rand. Niedrige Mauern und Hecken werden von selbst übersprungen. Vom Startdach geht es am Seil hinunter.
 
 ## Aufbau
 
