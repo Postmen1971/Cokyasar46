@@ -2,12 +2,12 @@
 
 3D-Scharfschützenspiel für Handy, Tablet und PC. Läuft im Browser, ohne Installation.
 
-**Online spielen:** in GitHub unter *Settings → Pages* den Branch `main` auswählen. Danach ist das Spiel unter `https://postmen1971.github.io/Cokyasar46/` erreichbar.
+**Online spielen:** https://postmen1971.github.io/Cokyasar46/ (großes C in der Adresse). Am Handy im Querformat.
 Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner. Ein Doppelklick auf `index.html` reicht nicht.
 
 ## Inhalt
 
-- 30 Aufträge in Wald, Gebirge, Schnee, Wüste, Stadt und Industrie, bei Tag, Nacht, Nebel, Regen, Sturm und Sandsturm
+- 30 Aufträge, davon 18 in Göppingen rund um die Karl-Schurz-Straße, die übrigen in Wald, Gebirge, Schnee, Wüste und Industrie, bei Tag, Nacht, Nebel, Regen, Sturm und Sandsturm
 - Einsatzarten: Aufklärung, Zielperson, Sabotage, Konvoi, Geiselbefreiung, Unterlagen, Gegenscharfschütze, eigenen Trupp schützen
 - Ballistik mit Geschossabfall, Luftwiderstand und Seitenwind, abschaltbare Zielhilfe
 - Gegner sehen, hören, suchen, gehen in Deckung und lösen Alarm aus
@@ -32,6 +32,8 @@ Handy und Tablet: links laufen, rechts umsehen, Knöpfe am rechten Rand.
 ## Aufbau
 
 - `js/world.js` Gelände, Wald, Himmel, Wetter, Kollision
+- `js/stadt.js` Göppingen: Häuser, Straßen, Autos, Schilder; `js/karte.js` Grundrisse und Straßenverlauf
+- `js/trees.js` Bäume
 - `js/build.js` Gebäude, Fahrzeuge und die Einsatzorte
 - `js/soldier.js` Soldaten und ihr Verhalten
 - `js/gun.js` Gewehr und Arme, `js/sound.js` Geräusche und Funk
@@ -46,4 +48,6 @@ Handy und Tablet: links laufen, rechts umsehen, Knöpfe am rechten Rand.
 - Bodentexturen: 0 A.D., © Wildfire Games, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), bearbeitet. Die bearbeiteten Texturen stehen unter derselben Lizenz.
 - Soldaten und Bewegungen: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), © Microsoft, MIT (Lizenztext in `LICENSE-Rocketbox.md`), bearbeitet
 - Ziegeltextur: aus dem three.js-Repository
+- Blatt- und Rindenfotos: [ez-tree](https://github.com/dgreenheck/ez-tree), © 2024 Daniel Greenheck, MIT (`LICENSE-ez-tree.md`), bearbeitet
+- Karte von Göppingen: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Die daraus abgeleiteten Daten in `js/karte.js` stehen unter derselben Lizenz. Häuser sind vereinfacht nachgebaut, Schule, Kirchen und Spielplatz sind weggelassen. Die Handlung ist erfunden.
 - three.js r170 (MIT)
