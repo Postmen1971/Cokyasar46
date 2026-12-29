@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {quantize,resample,prune,dedup} from '@gltf-transform/functions';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS),I='/home/claude/src/sol/out/',O='/home/claude/sniper/assets/models/';
+for(const n of ['sm002','sm004','sm005','sm022','arme','anim']){const d=await io.read(I+n+'.glb');if(n==='anim')await d.transform(resample({tolerance:2e-3}),quantize({pattern:/^$/}));else await d.transform(dedup(),quantize({quantizePosition:14,quantizeNormal:8,quantizeTexcoord:14,quantizeWeight:8}));await io.write(O+n+'.glb',d)}

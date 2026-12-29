@@ -1,4 +1,0 @@
-import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {prune} from '@gltf-transform/functions';import {MeshoptDecoder} from 'meshoptimizer';import fs from 'fs';await MeshoptDecoder.ready;
-const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});const A='/home/claude/cokyasar46/assets/models/';
-const n=await io.read(A+'nature.glb');for(const e of n.getRoot().listExtensionsUsed())if(/meshopt/i.test(e.extensionName))e.dispose();await io.write(A+'nature.glb',n);
-const s=await io.read(A+'soldier.glb');for(const t of s.getRoot().listTextures()){fs.writeFileSync('/tmp/t/'+t.getName()+'.jpg',t.getImage());t.dispose()}await s.transform(prune({keepAttributes:true}));await io.write(A+'soldier.glb',s);

@@ -1,4 +1,4 @@
-# Bravo: Scharfschütze
+# Ali: Scharfschütze
 
 3D-Scharfschützenspiel für Handy, Tablet und PC. Läuft im Browser, ohne Installation.
 
@@ -44,5 +44,6 @@ Handy und Tablet: links laufen, rechts umsehen, Knöpfe am rechten Rand.
 - Bäume, Farne, Ruinen: „Pine Forest“ von Poly Haven, über BabylonJS/Assets (CC0)
 - Himmel: Poly Haven HDRIs (CC0)
 - Bodentexturen: 0 A.D., © Wildfire Games, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), bearbeitet. Die bearbeiteten Texturen stehen unter derselben Lizenz.
-- Soldat „Vanguard“: Mixamo, über das three.js-Repository, ebenso die Ziegeltextur
+- Soldaten und Bewegungen: [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox), © Microsoft, MIT (Lizenztext in `LICENSE-Rocketbox.md`), bearbeitet
+- Ziegeltextur: aus dem three.js-Repository
 - three.js r170 (MIT)

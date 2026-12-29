@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {clone} from './../lib/utils/SkeletonUtils.js';
 import {Builder} from './build.js';
-import {soldierSource,soldierMat,ik,tints} from './soldier.js';
+import {soldierSource,ik,bones,curl,mat} from './soldier.js';
 import {patch} from './world.js';
 const F=(u,v,w)=>[w,v,-u];const lathe=(b,m,pts,c,x=0,y=0)=>{const g=new T.LatheGeometry(pts.map(p=>new T.Vector2(p[1],p[0])),26);g.rotateX(-Math.PI/2);b.geo(m,g,new T.Matrix4().setPosition(x,y,0),c)};
 const ext=(b,m,pts,w,c,bv=.004)=>{const g=new T.ExtrudeGeometry(new T.Shape(pts.map(p=>new T.Vector2(...p))),{depth:w-2*bv,bevelEnabled:true,bevelSize:bv,bevelThickness:bv,bevelSegments:3,curveSegments:10});g.translate(0,0,-w/2+bv);g.rotateY(Math.PI/2);b.geo(m,g,new T.Matrix4,c)};
@@ -24,9 +24,5 @@ export function makeGun(r,sc,sd){const G=new T.Group,b=new Builder,S='#262725',D
   const mag=add(b=>{ext(b,'steel',[[.075,-.03],[.0,-.03],[-.004,-.1-(r.mag>6?.045:0)],[.067,-.108-(r.mag>6?.045:0)]],.026,'#20211f',.003)});
   const tip=new T.Object3D;tip.position.set(0,.014,-(L+(sd?.2:.08)));G.add(tip);G.userData={bolt,mag,tip};
   G.traverse(o=>{if(o.isMesh){const c=o.material.clone();c.onBeforeCompile=()=>{};c.customProgramCacheKey=()=>'vm';if(o.userData.mat==='steel'){c.metalness=.7;c.roughness=.42;c.envMapIntensity=.9}if(o.userData.mat==='paint'){c.map=c.map;c.metalness=.05;c.roughness=.7;c.envMapIntensity=.6}o.material=c}});return G}
-export class Arms{constructor(tint){const g=soldierSource(),s=clone(g.scene);this.root=new T.Group;this.root.add(s);this.b={};s.traverse(o=>{if(o.isBone)this.b[o.name.replace(/mixamorig:?/,'')]=o;if(o.isMesh){o.frustumCulled=false;o.castShadow=false;o.receiveShadow=true;if(/visor/i.test(o.name))o.visible=false;else{o.material=patch(soldierMat().clone(),{k:'arm',desat:.3,nosnow:1});o.material.color.set(tint);o.material.metalness=0;o.material.roughness=.85}}});const m=new T.AnimationMixer(s);m.clipAction(g.animations.find(a=>a.name==='Idle')).play();m.update(.1);
-    for(const n of['Neck','LeftUpLeg','RightUpLeg'])this.b[n].scale.setScalar(.0001);
-    this.root.updateMatrixWorld(true);this.sh=this.b.Neck.getWorldPosition(new T.Vector3);s.position.set(-this.sh.x,-this.sh.y-.2,-this.sh.z-.06);
-    // Finger zum Greifen krümmen
-    for(const n in this.b){const q=n.match(/^(Left|Right)Hand(Index|Middle|Ring|Pinky|Thumb)(\d)/);if(q&&q[3]<4){const t=q[2]==='Thumb';this.b[n].rotation.x+=t?.15:.62;if(t&&q[1]==='Right')this.b[n].rotation.z+=.7;}}}
+export class Arms{constructor(tint){const s=clone(soldierSource()[4].scene);s.scale.setScalar(.01);s.rotation.y=Math.PI;this.root=new T.Group;this.root.add(s);this.b=bones(s);s.traverse(o=>{if(o.isMesh){o.frustumCulled=false;o.castShadow=false;o.receiveShadow=true;o.material=mat('arme',tint,{nosnow:1,leaf:0})}});curl(this.b,'R',1,1);curl(this.b,'L',.8);this.root.updateMatrixWorld(true);const n=this.b.Neck.getWorldPosition(new T.Vector3);s.position.set(-n.x,-n.y-.17,-n.z-.02)}
   pose(rh,lh,cam){const s=new T.Vector3(1,0,0).applyQuaternion(cam.quaternion),d=new T.Vector3(0,-1,0).applyQuaternion(cam.quaternion);this.root.updateMatrixWorld(true);ik(this.b.RightArm,this.b.RightForeArm,this.b.RightHand,rh,d.clone().addScaledVector(s,.9));ik(this.b.LeftArm,this.b.LeftForeArm,this.b.LeftHand,lh,d.clone().addScaledVector(s,-.5))}}
