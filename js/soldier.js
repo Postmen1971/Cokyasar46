@@ -2,10 +2,10 @@
 import * as T from 'three';
 import {clone} from './../lib/utils/SkeletonUtils.js';
 import {Builder,frame} from './build.js';
-import {clamp,lerp,smooth,patch} from './world.js';
+import {clamp,lerp,smooth,patch,tex} from './world.js';
 let G0=null,clips={},texm=null;export const tints={};
-export function initSoldier(g){G0=g;for(const a of g.animations)clips[a.name]=a;g.scene.traverse(o=>{if(o.isMesh&&!/visor/i.test(o.name))texm=o.material})}
-export const soldierSource=()=>G0;
+export function initSoldier(g){G0=g;for(const a of g.animations)clips[a.name]=a;g.scene.traverse(o=>{if(o.isMesh&&!/visor/i.test(o.name))texm=o.material});texm.map=tex('soldier');texm.normalMap=tex('soldier_n',false);texm.map.flipY=texm.normalMap.flipY=false;}
+export const soldierMat=()=>texm;export const soldierSource=()=>G0;
 function mat(c){return tints[c]??=(()=>{const m=texm.clone();m.color.set(c);m.metalness=0;m.roughness=.86;m.envMapIntensity=.7;return patch(m,{k:'sol',leaf:.35,desat:.3})})()}
 let rifleG=null;function rifle(){if(!rifleG){const b=new Builder,F=(u,v,w)=>[w,v,-u];const x=(m,u0,u1,v0,v1,w,c)=>b.box(m,F,u0,u1,v0,v1,-w,w,c,{ao:1});x('steel',-.12,.16,-.03,.045,.022,'#2c2d2c');x('steel',.16,.42,-.025,.035,.02,'#33342f');x('steel',.42,.66,.0,.02,.01,'#222');x('steel',.62,.7,-.004,.024,.014,'#1c1c1c');x('paint',-.42,-.12,-.07,.02,.018,'#3a3b34');x('paint',-.44,-.4,-.1,.03,.02,'#2b2b28');x('steel',.02,.09,-.19,-.03,.013,'#2a2a28');x('paint',-.09,-.04,-.13,-.03,.015,'#2b2b28');x('steel',-.02,.12,.045,.09,.014,'#1d1e1e');rifleG=new T.Group;b.flush(rifleG)}return rifleG.clone()}
 const V=()=>new T.Vector3,v1=V(),v2=V(),v3=V(),v4=V(),v5=V(),q1=new T.Quaternion,q2=new T.Quaternion,q3=new T.Quaternion;

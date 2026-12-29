@@ -2,7 +2,6 @@
 import * as T from 'three';
 import {GLTFLoader} from './../lib/loaders/GLTFLoader.js';
 import {RGBELoader} from './../lib/loaders/RGBELoader.js';
-import {MeshoptDecoder} from './../lib/libs/meshopt_decoder.module.js';
 
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 export function rng(s){s=(s*48271+11)%2147483647||7;const f=()=>(s=s*16807%2147483647)/2147483647;f.r=(a,b)=>a+(b-a)*f();f.pick=a=>a[Math.floor(f()*a.length)];return f}
@@ -52,7 +51,7 @@ export class Hash{constructor(s){this.s=s;this.m=new Map}add(x,z,r,o){const s=th
   near(x,z,r,f){const s=this.s,seen=r>s?new Set:null;for(let i=Math.floor((x-r)/s);i<=Math.floor((x+r)/s);i++)for(let j=Math.floor((z-r)/s);j<=Math.floor((z+r)/s);j++){const a=this.m.get(i*73856+j);if(a)for(const o of a){if(seen){if(seen.has(o))continue;seen.add(o)}f(o)}}}}
 
 let nature=null,skyInfo=null;
-export async function loadShared(){const L=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);const[n,s,k]=await Promise.all([L.loadAsync('assets/models/nature.glb'),new GLTFLoader().loadAsync('assets/models/soldier.glb'),fetch('assets/sky/sky.json').then(r=>r.json())]);skyInfo=k;nature={};
+export async function loadShared(){const L=new GLTFLoader();const[n,s,k]=await Promise.all([L.loadAsync('assets/models/nature.glb'),new GLTFLoader().loadAsync('assets/models/soldier.glb'),fetch('assets/sky/sky.json').then(r=>r.json())]);skyInfo=k;nature={};
   n.scene.updateMatrixWorld(true);n.scene.traverse(o=>{if(o.isMesh){let q=o;while(q.parent&&!q.name.match(/^(pine|fir|sap|log|stump|grass|fern|ruin)/))q=q.parent;const g=o.geometry.clone();
     const P=g.attributes.position,a=new Float32Array(P.count*3),v=new T.Vector3;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);v.toArray(a,i*3)}g.setAttribute('position',new T.BufferAttribute(a,3));g.computeBoundingSphere();g.computeBoundingBox();const nm=q.name.replace(/_\d+$/,'');(nature[nm]=nature[nm]||[]).push({g,mat:o.material.name})}});return s}
 export const natureParts=n=>nature[n];
