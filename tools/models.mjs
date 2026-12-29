@@ -1,0 +1,25 @@
+// Verkleinert die gescannten Bäume und Teile fürs Handy und schreibt assets/models/nature.glb
+import fs from 'fs';import {createRequire} from 'module';const req=createRequire('/home/claude/src/gt/');const im=p=>import(req.resolve(p));
+const {Document,NodeIO}=await import('/home/claude/src/gt/node_modules/@gltf-transform/core/dist/index.js'),{ALL_EXTENSIONS,EXTMeshoptCompression}=await import('/home/claude/src/gt/node_modules/@gltf-transform/extensions/dist/index.js'),{quantize,reorder}=await import('/home/claude/src/gt/node_modules/@gltf-transform/functions/dist/index.js');
+const {MeshoptSimplifier:S,MeshoptEncoder:E,MeshoptDecoder:D}=await import('/home/claude/src/gt/node_modules/meshoptimizer/index.js').catch(()=>im('meshoptimizer'));await S.ready;await E.ready;await D.ready;
+const F=(b,T)=>{const u=Buffer.from(b,'base64');return new T(u.buffer.slice(u.byteOffset,u.byteOffset+u.length))};let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const doc=new Document(),buf=doc.createBuffer(),mats={},mat=n=>mats[n]??=doc.createMaterial(n),scene=doc.createScene();
+const MAP=m=>/fir_twig/.test(m)?'firtwig':/twig/.test(m)?'twig':/grass/.test(m)?'grassblade':/fern/.test(m)?'fern':/trunk_0/.test(m)?'trunk':/dead_tree/.test(m)?'log':/tree_trunk/.test(m)?'stump':/ruins_03/.test(m)?'ruinA':/ruins_02/.test(m)?'ruinB':'bark';
+function thin(m,keep,grow){const N=m.pos.length/3,par=new Int32Array(N).map((_,i)=>i),f=i=>{while(par[i]!==i)i=par[i]=par[par[i]];return i};
+  const key=new Map;for(let i=0;i<N;i++){const k=m.pos[i*3].toFixed(4)+m.pos[i*3+1].toFixed(4)+m.pos[i*3+2].toFixed(4);key.has(k)?par[f(i)]=f(key.get(k)):key.set(k,i)}
+  for(let i=0;i<m.ix.length;i+=3){par[f(m.ix[i])]=f(m.ix[i+1]);par[f(m.ix[i+1])]=f(m.ix[i+2])}
+  const C=new Map;for(let i=0;i<N;i++){const r=f(i);let c=C.get(r);c||C.set(r,c={n:0,x:0,y:0,z:0,k:rnd()<keep});c.n++;c.x+=m.pos[i*3];c.y+=m.pos[i*3+1];c.z+=m.pos[i*3+2]}
+  const pos=m.pos.slice();for(let i=0;i<N;i++){const c=C.get(f(i));['x','y','z'].forEach((a,q)=>{const o=c[a]/c.n;pos[i*3+q]=o+(pos[i*3+q]-o)*grow})}
+  const ix=[];for(let i=0;i<m.ix.length;i+=3)if(C.get(f(m.ix[i])).k)ix.push(m.ix[i],m.ix[i+1],m.ix[i+2]);return{...m,pos,ix:new Uint32Array(ix),isl:C.size}}
+function add(name,id,{leaf=1,grow=1,wood=1,ao=0}){const src=JSON.parse(fs.readFileSync(`/tmp/bk/${id}.json`)).map(m=>({mat:MAP(m.mat),pos:F(m.pos,Float32Array),nor:F(m.nor,Float32Array),uv:F(m.uv,Float32Array),ix:F(m.ix,Uint32Array)}));
+  let top=0;src.forEach(m=>{for(let i=1;i<m.pos.length;i+=3)top=Math.max(top,m.pos[i])});const G={};
+  for(let m of src){const lf=/twig|grass|fern/.test(m.mat);if(lf){if(leaf<1)m=thin(m,leaf,grow)}else if(wood<1&&m.ix.length>600){const t=Math.max(60,Math.floor(m.ix.length*wood/3)*3);let[ix]=S.simplify(m.ix,m.pos,3,t,.05);if(ix.length>t*1.6&&S.simplifySloppy){const q=S.simplifySloppy(m.ix,m.pos,3,null,t,.2);ix=q[0]}m.ix=ix}
+    const g=G[m.mat]??={pos:[],nor:[],uv:[],c:[],ix:[]},rm=new Map;for(const i of m.ix){let j=rm.get(i);if(j===undefined){j=g.pos.length/3;rm.set(i,j);const x=m.pos[i*3],y=m.pos[i*3+1],z=m.pos[i*3+2];g.pos.push(x,y,z);let a=1;if(lf){const l=Math.hypot(x,z)||1,cr=ao?Math.max(.4,ao*Math.sin(Math.min(1,(1-y/top)*1.6+.12)*1.57)):1;g.nor.push(x/l*.65,.75,z/l*.65);if(ao)a=.38+.62*Math.min(1,l/cr)*(.7+.3*y/top)}else g.nor.push(m.nor[i*3],m.nor[i*3+1],m.nor[i*3+2]);g.uv.push(m.uv[i*2],m.uv[i*2+1]);g.c.push(a,a,a)}g.ix.push(j)}}
+  const mesh=doc.createMesh(name);let t=0;for(const k in G){const g=G[k],ac=(T,ty,n)=>doc.createAccessor().setArray(new T(ty)).setType(n).setBuffer(buf);for(let i=0;i<g.nor.length;i+=3){const l=Math.hypot(g.nor[i],g.nor[i+1],g.nor[i+2])||1;g.nor[i]/=l;g.nor[i+1]/=l;g.nor[i+2]/=l}
+    mesh.addPrimitive(doc.createPrimitive().setMaterial(mat(k)).setIndices(ac(g.pos.length/3>65535?Uint32Array:Uint16Array,g.ix,'SCALAR')).setAttribute('POSITION',ac(Float32Array,g.pos,'VEC3')).setAttribute('NORMAL',ac(Float32Array,g.nor,'VEC3')).setAttribute('TEXCOORD_0',ac(Float32Array,g.uv,'VEC2')).setAttribute('COLOR_0',ac(Float32Array,g.c,'VEC3')));t+=g.ix.length/3}
+  scene.addChild(doc.createNode(name).setMesh(mesh));console.log(name,Math.round(t),'tris',top.toFixed(1)+'m',Object.entries(G).map(([k,g])=>k+':'+g.ix.length/3).join(' '))}
+add('pineA',184,{leaf:.11,grow:2.3,wood:.12,ao:4});add('pineB',182,{leaf:.15,grow:2.1,wood:.16,ao:3.6});add('pineC',181,{leaf:.11,grow:2.3,wood:.12,ao:4});
+add('pineM',207,{leaf:.2,grow:1.9,wood:.2,ao:1.5});add('firM',210,{leaf:.45,grow:1.4,wood:.4,ao:1.5});add('sapA',190,{});add('sapB',192,{});add('log',199,{});add('stump',204,{});
+add('grassA',135,{});add('grassB',137,{});add('grassC',142,{});add('grassD',153,{});add('fernA',109,{});add('fernB',112,{});add('fernC',132,{});add('ruinA',234,{});add('ruinB',235,{});
+await doc.transform(quantize({quantizePosition:14,quantizeColor:8}));doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({method:EXTMeshoptCompression.EncoderMethod.QUANTIZE});
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':E,'meshopt.decoder':D});await io.write('/home/claude/sniper/assets/models/nature.glb',doc);
