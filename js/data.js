@@ -5,6 +5,7 @@ export const RIFLES=[
  {id:'habicht',name:'SG-4 Habicht',rank:2,v:790,mag:10,bolt:.42,dmg:.8,sway:1.15,kick:.75,semi:1,col:'#3c3e3c',txt:'Halbautomatik. Schnelle Folgeschüsse, etwas unruhiger. 10 Schuss.'},
  {id:'adler',name:'SR-9 Adler',rank:4,v:930,mag:6,bolt:1.1,dmg:1.2,sway:.75,kick:1.05,long:1,col:'#8a7d62',txt:'Präzisionsgewehr mit flacher Flugbahn. 6 Schuss.'},
  {id:'titan',name:'HS-12 Titan',rank:7,v:860,mag:4,bolt:1.7,dmg:4,sway:1.1,kick:1.9,long:1,heavy:1,col:'#4a4c4a',txt:'Schweres Kaliber. Stoppt Fahrzeuge mit einem Treffer. 4 Schuss.'}];
+export const STURM={id:'sturm',name:'G-7 Sturmgewehr',v:880,mag:30,bolt:.1,dmg:.55,sway:.9,kick:.32,semi:1,auto:1};
 export const SCOPES=[{id:'z8',name:'Zielfernrohr 4–8×',rank:0,z:[4,6,8]},{id:'z12',name:'Zielfernrohr 4–12×',rank:1,z:[4,8,12]},{id:'z20',name:'Zielfernrohr 5–20×',rank:5,z:[5,10,15,20]}];
 export const GEAR=[{id:'sd',name:'Schalldämpfer',rank:1,txt:'Schüsse sind nur im Nahbereich zu hören.'},{id:'nv',name:'Nachtsichtgerät',rank:0,txt:'Hellt die Umgebung bei Nacht auf.'},{id:'gh',name:'Tarnanzug',rank:3,txt:'Du wirst deutlich später entdeckt.'},{id:'wb',name:'Wärmebild',rank:6,txt:'Zeigt Menschen und Motoren auch im Nebel.'},{id:'pl',name:'Schutzweste',rank:4,txt:'Du hältst mehr Treffer aus.'}];
 const M=(name,ort,biome,site,sky,weather,n,st,brief,opt,x={})=>({name,ort,biome,site,sky,weather,n,st,brief,opt,...x});

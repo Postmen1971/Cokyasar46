@@ -22,6 +22,8 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | C / X | ducken / hinlegen |
 | Leertaste | springen |
 | V / G | Messer / Handgranate |
+| Q | zwischen Scharfschützen- und Sturmgewehr wechseln |
+| K | Kamera hinter Ali oder Ich-Sicht |
 | Maus links / rechts | schießen / Zielfernrohr |
 | Mausrad | Vergrößerung |
 | R, B, M, E | nachladen, Fernglas, Karte, benutzen |
@@ -41,7 +43,7 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 - `js/data.js` Aufträge, Dienstgrade, Ausrüstung
 - `js/game.js` Spielablauf, Steuerung, Anzeige
 - `js/blender.js` lädt die in Blender gebauten Fahrzeuge, Autos und Waffen; `assets/models/bewegung.json` enthält Gang, Anschlag und simulierte Stürze der Soldaten
-- `tools/blender/` Werkstatt für Blender 5.3 (`pip install bpy`): Kanten runden, Schatten und Abnutzung backen, Körperphysik für Stürze
+- `tools/blender/` Werkstatt für Blender 5.3 (`pip install bpy`): Kanten runden, Schatten und Abnutzung backen, Körperphysik für Stürze, Fenster, Türen, Dachziegel, Soldatenausrüstung, Zweige, Mülltonnen, Sandsäcke
 - `tools/` Skripte, mit denen Texturen und Modelle aufbereitet wurden
 
 ## Verwendetes Material
