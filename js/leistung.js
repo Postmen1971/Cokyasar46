@@ -2,9 +2,9 @@
 import * as T from 'three';
 export const STUFEN=[
  {n:'Flüssig',pr:.72,ms:0,ao:0,bl:0,sh:4,laub:.45,klein:32,gras:.55},
- {n:'Mittel',pr:1.1,ms:0,ao:0,bl:0,sh:3,laub:.55,klein:45,gras:.65},
- {n:'Schön',pr:1.2,ms:4,ao:1,bl:1,sh:2,laub:.8,klein:80,gras:1},
- {n:'Voll',pr:1.6,ms:4,ao:1,bl:1,sh:1,laub:1,klein:1e9,gras:1}];
+ {n:'Mittel',pr:1.1,ms:0,ao:0,bl:.5,sh:3,laub:.55,klein:45,gras:.65},
+ {n:'Schön',pr:1.2,ms:4,ao:1,bl:.55,sh:2,laub:.8,klein:80,gras:1},
+ {n:'Voll',pr:1.6,ms:4,ao:1,bl:.55,sh:1,laub:1,klein:1e9,gras:1}];
 export class Leistung{
   constructor(R,handy,save,neu){this.R=R;this.handy=handy;this.save=save;this.neu=neu;this.f=[];this.pause=40;this.zu=new Set;this.gut=0;this.takt=33.4;this.kappe=0;this.k=0;R.shadowMap.autoUpdate=false;const w=save.set.grafik??-1;this.s=w>=0?w:handy?Math.min(2,save.set.stufe??1):3}
   get p(){return STUFEN[this.s]}
