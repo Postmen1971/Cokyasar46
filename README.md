@@ -1,6 +1,6 @@
-# Ali: Scharfschütze
+# Invasion Bodenfeld
 
-3D-Scharfschützenspiel für Handy, Tablet und PC. Läuft im Browser, ohne Installation.
+Ein Regime will Freiheit und Demokratie abschaffen. Ali und sein Team stellen sich ihm in den Weg. 3D-Actionspiel für Handy, Tablet und PC. Läuft im Browser, ohne Installation.
 
 **Online spielen:** https://postmen1971.github.io/Cokyasar46/ (großes C in der Adresse). Am Handy im Querformat.
 Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` im Ordner. Ein Doppelklick auf `index.html` reicht nicht.
@@ -8,6 +8,10 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 ## Inhalt
 
 - 30 Aufträge, davon 18 in Göppingen rund um die Karl-Schurz-Straße, die übrigen in Wald, Gebirge, Schnee, Wüste und Industrie, bei Tag, Nacht, Nebel, Regen, Sturm und Sandsturm
+- 6 Sturmangriffe mit großem Team, 8 Sturmwaffen von der Pistole bis zur Panzerfaust, dazu ein Artillerieschlag nach 7 Treffern in Serie
+- Punkte mit Serien, Medaillen und Bestenliste, gespeichert auf dem jeweiligen Gerät
+- Eigenes Team in Grün mit blauen Armbinden, Gegner in Schwarz mit roten
+- Karl-Schurz-Straße von Nr. 22 bis zur Kurve vor der Bank: über 20 Häuser einzeln nach dem Straßenbild gebaut (`js/ksstr.js`)
 - Einsatzarten: Aufklärung, Zielperson, Sabotage, Konvoi, Geiselbefreiung, Unterlagen, Gegenscharfschütze, eigenen Trupp schützen
 - Ballistik mit Geschossabfall, Luftwiderstand und Seitenwind, abschaltbare Zielhilfe
 - Gegner sehen, hören, suchen, gehen in Deckung und lösen Alarm aus
@@ -22,7 +26,8 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | C / X | ducken / hinlegen |
 | Leertaste | springen |
 | V / G | Messer / Handgranate |
-| Q, 1 bis 8 | Waffe wechseln |
+| J | Artillerieschlag |
+| Q, 1 bis 9 | Waffe wechseln |
 | C im Rennen | rutschen |
 | K | Kamera: automatisch, immer hinten, immer Ich-Sicht |
 | H | Wolf und Luchs: folgen oder Auftrag ausführen |
@@ -38,6 +43,7 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 
 - `js/world.js` Gelände, Wald, Himmel, Wetter, Kollision
 - `js/stadt.js` Göppingen: Häuser, Straßen, Autos, Schilder; `js/karte.js` Grundrisse und Straßenverlauf
+- `js/punkte.js` Punkte, Rekorde, Medaillen
 - `js/trees.js` Bäume
 - `js/build.js` Gebäude, Fahrzeuge und die Einsatzorte
 - `js/soldier.js` Soldaten und ihr Verhalten
@@ -57,6 +63,8 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 - Ziegeltextur: aus dem three.js-Repository
 - Blatt- und Rindenfotos: [ez-tree](https://github.com/dgreenheck/ez-tree), © 2024 Daniel Greenheck, MIT (`LICENSE-ez-tree.md`), bearbeitet
 - Karte von Göppingen: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Die daraus abgeleiteten Daten in `js/karte.js` stehen unter derselben Lizenz. Häuser sind vereinfacht nachgebaut, Schule, Kirchen und Spielplatz sind weggelassen. Die Handlung ist erfunden.
+- Schriftzug: Anton und Permanent Marker (Schriften unter SIL Open Font License und Apache 2.0)
+- Titelbild: eigene Szene aus dem Spiel, in Blender gerendert (`tools/blender/titelbild.py`)
 - three.js r170 (MIT)
 
 ## Simulator
