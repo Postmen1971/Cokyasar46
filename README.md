@@ -8,10 +8,12 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 ## Inhalt
 
 - 30 Aufträge, davon 18 in Göppingen rund um die Karl-Schurz-Straße, die übrigen in Wald, Gebirge, Schnee, Wüste und Industrie, bei Tag, Nacht, Nebel, Regen, Sturm und Sandsturm
-- 6 Sturmangriffe mit großem Team, 8 Sturmwaffen von der Pistole bis zur Panzerfaust, dazu ein Artillerieschlag nach 7 Treffern in Serie
+- 7 Sturmangriffe mit großem Team, 8 Sturmwaffen von der Pistole bis zur Panzerfaust, dazu ein Artillerieschlag nach 7 Treffern in Serie
 - Punkte mit Serien, Medaillen und Bestenliste, gespeichert auf dem jeweiligen Gerät
 - Eigenes Team in Grün mit blauen Armbinden, Gegner in Schwarz mit roten
 - Karl-Schurz-Straße von Nr. 22 bis zur Kurve vor der Bank: über 20 Häuser einzeln nach dem Straßenbild gebaut (`js/ksstr.js`)
+- Das übrige Bodenfeld nach dem Luftbild: rund 240 Gebäude, 20 Straßen und etwa 1100 Bäume und Büsche an ihrem echten Platz, dazu Ulmer Straße, Fuchseckstraße mit den Neubauten und die Werkhöfe (`js/bodenfeld.js`, Karte in `js/karte.js`)
+- Funkstimmen als Aufnahmen (`assets/stimme`), erzeugt mit dem offenen Modell Supertonic 3, Skripte in `tools/stimme`
 - Einsatzarten: Aufklärung, Zielperson, Sabotage, Konvoi, Geiselbefreiung, Unterlagen, Gegenscharfschütze, eigenen Trupp schützen
 - Ballistik mit Geschossabfall, Luftwiderstand und Seitenwind, abschaltbare Zielhilfe
 - Gegner sehen, hören, suchen, gehen in Deckung und lösen Alarm aus

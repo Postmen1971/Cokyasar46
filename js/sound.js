@@ -1,4 +1,4 @@
-// Alle Geräusche werden hier erzeugt, keine Tondateien
+// Geräusche werden hier erzeugt, nur die Funkstimmen sind Aufnahmen
 let A=null,out,rev,nb,amb=[];export const S={on:true,voice:true};
 export function initAudio(){if(A){A.state==='suspended'&&A.resume();return}try{A=new (window.AudioContext||window.webkitAudioContext)}catch{return}out=A.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;const m=A.createGain();m.gain.value=.9;out.connect(m).connect(A.destination);
   const n=A.sampleRate*2;nb=A.createBuffer(1,n,A.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const L=A.sampleRate*2.6|0,ir=A.createBuffer(2,L,A.sampleRate);for(let c=0;c<2;c++){const q=ir.getChannelData(c);let lp=0;for(let i=0;i<L;i++){const t=i/L;lp+=(Math.random()*2-1-lp)*(.5-.42*t);q[i]=lp*Math.pow(1-t,2.6)*(1+.9*Math.exp(-Math.pow((t-.16)*30,2))+.6*Math.exp(-Math.pow((t-.34)*22,2)))}}rev=A.createConvolver();rev.buffer=ir;const rg=A.createGain();rg.gain.value=.8;rev.connect(rg).connect(out)}
@@ -30,6 +30,15 @@ export const sfx={
     const w=m.weather,k=w==='sturm'||w==='sand'?3:m.biome==='berg'||m.biome==='schnee'?1.8:1;lay('lowpass',340,.4,.05*k,.09,.6);lay('bandpass',900,.9,.012*k,.17,.8);if(w==='regen'||w==='sturm'){lay('highpass',2400,.4,.05,.3,.1);lay('bandpass',1300,.5,.035,.2,.15)}if(night&&m.biome!=='schnee')lay('bandpass',4300,26,.03,11,.9)},
   quiet(){for(const a of amb)try{a.stop()}catch{}amb=[]},
   bird(){if(!ok())return;const t=A.currentTime,f=2200+Math.random()*1900,p=Math.random()*1.6-.8;for(let i=0;i<2+Math.random()*4;i++)tone(t+i*.13,.09,'sine',f*(1+Math.random()*.25),f*.85,.014,{p})}};
-let voice=null;const pick=()=>{const v=(window.speechSynthesis?.getVoices()||[]).filter(v=>/^de/i.test(v.lang));voice=v.find(v=>/male|markus|stefan|conrad|yannick|killian|viktor/i.test(v.name)&&!/female/i.test(v.name))||v[0]||null};if(window.speechSynthesis){pick();speechSynthesis.addEventListener?.('voiceschanged',pick)}
-export function speak(t,done,ton=.72){sfx.radio(true);const ms=1100+t.length*62;let f=0;const end=()=>{if(f)return;f=1;sfx.radio(false);done&&done()};if(!S.on||!S.voice||!window.speechSynthesis||!voice){setTimeout(end,ms);return ms}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.voice=voice;u.rate=1.06;u.pitch=ton;u.volume=.95;u.onend=u.onerror=end;speechSynthesis.speak(u);setTimeout(end,ms*1.8)}catch{setTimeout(end,ms)}return ms}
-export const hush=()=>{try{speechSynthesis.cancel()}catch{}};
+/* ---- Funkstimmen: fest aufgenommene Sprüche statt der Computerstimme des Geräts ---- */
+const paket={},lies=(u,a)=>fetch('assets/stimme/'+u).then(r=>r.ok?r[a]():null).catch(()=>null);
+const hol=n=>paket[n]??=Promise.all([lies(n+'.json','json'),lies(n+'.bin','arrayBuffer')]).then(([i,b])=>i&&b?{i,b,k:Object.keys(i).sort((p,q)=>q.length-p.length)}:null);
+export const stimmen=()=>{if(S.voice){hol('k');hol('w');hol('l')}};
+let lauf=[],dran=0;
+// Spruch in aufgenommene Stücke zerlegen: erst der ganze Satz, sonst das jeweils längste passende Stück
+function teile(P,t){if(P.i[t])return[t];const o=[];let r=t;while(r=r.replace(/^[\s,.!]+/,'')){const k=P.k.find(k=>r.startsWith(k));if(!k)return null;o.push(k);r=r.slice(k.length)}return o}
+const wandle=b=>new Promise((ja,nein)=>{const p=A.decodeAudioData(b,ja,nein);p?.catch?.(nein)});
+async function clips(t,ton,brief){if(brief!==undefined){const b=await lies('b'+brief+'.bin','arrayBuffer');return b?[await wandle(b)]:null}const P=await hol(ton===undefined?'k':ton<1?'w':'l');const L=P&&teile(P,t);return L?Promise.all(L.map(k=>{const[o,n]=P.i[k];return wandle(P.b.slice(o,o+n))})):null}
+export function speak(t,done,ton,brief){const nr=++dran;hush(1);sfx.radio(true);const ms=1100+t.length*62;let f=0;const end=()=>{if(f)return;f=1;if(nr===dran)sfx.radio(false);done&&done()};if(!S.on||!S.voice||!A){setTimeout(end,ms);return ms}
+  clips(t,ton,brief).then(L=>{if(nr!==dran)return end();if(!L)return setTimeout(end,ms);let z=A.currentTime+.16;const g=A.createGain();g.gain.value=1.05;g.connect(out);lauf=[g];L.forEach((b,i)=>{const s=A.createBufferSource();s.buffer=b;if(ton!==undefined)s.playbackRate.value=1+(Math.abs(ton*37)%1-.5)*.05;s.connect(g);s.start(z);z+=b.duration/s.playbackRate.value-(i<L.length-1?.05:0);lauf.push(s);if(i===L.length-1)s.onended=end});setTimeout(end,(z-A.currentTime)*1e3+900)}).catch(()=>setTimeout(end,ms));return ms}
+export const hush=nur=>{if(!nur)dran++;const L=lauf;lauf=[];if(L[0]&&A){try{L[0].gain.setTargetAtTime(0,A.currentTime,.03)}catch{}L.slice(1).forEach(s=>{try{s.stop(A.currentTime+.15)}catch{}})}};

@@ -25,7 +25,7 @@ export class Wege{
 }
 /* ---- Richtungen in Worten, aus Sicht von Ali ---- */
 export function richtung(P,q){const a=wrap(Math.atan2(q.z-P.p.z,q.x-P.p.x)-P.yaw),b=Math.abs(a),s=a>0?'rechts':'links';return b<.3?'direkt vor dir':b<1?'vorne '+s:b<2.2?s+' von dir':'hinter dir'}
-const meter=d=>d<15?'ganz nah':`${Math.round(d/10)*10} Meter`;
+const meter=d=>d<15?'ganz nah':`${d<155?Math.round(d/10)*10:Math.min(650,Math.round(d/50)*50)} Meter`;
 export const LEUTE=[{name:'Wolf',ton:.88},{name:'Luchs',ton:1.12}];
 const TUN={intel:'die Unterlagen',rescue:'den Gefangenen',sabotage:'das Ziel',mast:'den Schaltkasten'};
 export class Trupp{
