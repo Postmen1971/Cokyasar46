@@ -22,7 +22,8 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | C / X | ducken / hinlegen |
 | Leertaste | springen |
 | V / G | Messer / Handgranate |
-| Q | zwischen Scharfschützen- und Sturmgewehr wechseln |
+| Q, 1 bis 8 | Waffe wechseln |
+| C im Rennen | rutschen |
 | K | Kamera: automatisch, immer hinten, immer Ich-Sicht |
 | H | Wolf und Luchs: folgen oder Auftrag ausführen |
 | Maus links / rechts | schießen / Zielfernrohr |
@@ -68,3 +69,8 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 ## Leistung
 
 `js/leistung.js` misst die Bildzeit und wählt eine von vier Grafikstufen. Fest einstellbar unter Einstellungen, Grafik.
+
+## Sturmangriff
+
+`js/angriff.js`: Ali stürmt mit einem Team aus sechs bis neun Soldaten Punkt für Punkt durch die Karte. Sechs Angriffe, Gegnernachschub in Wellen, Nahkampf, vier Leben.
+Waffen: Kalaschnikow, G-7, MG-5, MP-9, Flinte, P-17, Vorschlaghammer (modelliert in `tools/blender/waffen2.py`) und das gewählte Scharfschützengewehr. Werte stehen in `js/data.js`.
