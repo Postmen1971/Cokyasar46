@@ -23,7 +23,8 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 | Leertaste | springen |
 | V / G | Messer / Handgranate |
 | Q | zwischen Scharfschützen- und Sturmgewehr wechseln |
-| K | Kamera hinter Ali oder Ich-Sicht |
+| K | Kamera: automatisch, immer hinten, immer Ich-Sicht |
+| H | Wolf und Luchs: folgen oder Auftrag ausführen |
 | Maus links / rechts | schießen / Zielfernrohr |
 | Mausrad | Vergrößerung |
 | R, B, M, E | nachladen, Fernglas, Karte, benutzen |
@@ -56,3 +57,14 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 - Blatt- und Rindenfotos: [ez-tree](https://github.com/dgreenheck/ez-tree), © 2024 Daniel Greenheck, MIT (`LICENSE-ez-tree.md`), bearbeitet
 - Karte von Göppingen: © [OpenStreetMap-Mitwirkende](https://www.openstreetmap.org/copyright), ODbL. Die daraus abgeleiteten Daten in `js/karte.js` stehen unter derselben Lizenz. Häuser sind vereinfacht nachgebaut, Schule, Kirchen und Spielplatz sind weggelassen. Die Handlung ist erfunden.
 - three.js r170 (MIT)
+
+## Simulator
+
+`tools/simulator/` spielt die Aufträge auf einem nachgebildeten Handy (844×390, Fingerbedienung). Der Testspieler benutzt nur Stick, Wischen und Knöpfe und misst Kamera, Steuerung, Kameraden und Ergebnis.
+
+    python3 -m http.server 8123
+    python3 tools/simulator/simulator.py 0-29 --befehl beide --bilder 4 --aus /tmp/simulator
+
+## Leistung
+
+`js/leistung.js` misst die Bildzeit und wählt eine von vier Grafikstufen. Fest einstellbar unter Einstellungen, Grafik.
