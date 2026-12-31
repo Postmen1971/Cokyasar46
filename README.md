@@ -86,3 +86,10 @@ Handy und Tablet: Laufknopf unten links (weit nach vorn: rennen), rechts umsehen
 
 `js/angriff.js`: Ali stürmt mit einem Team aus sechs bis neun Soldaten Punkt für Punkt durch die Karte. Sechs Angriffe, Gegnernachschub in Wellen, Nahkampf, vier Leben.
 Waffen: Kalaschnikow, G-7, MG-5, MP-9, Flinte, P-17, Vorschlaghammer (modelliert in `tools/blender/waffen2.py`) und das gewählte Scharfschützengewehr. Werte stehen in `js/data.js`.
+
+## Heldenkräfte und zerstörbare Welt
+
+- **Heilen** (Taste L): einmal je Einsatz, sobald Ali verletzt ist.
+- **Schutzschild** (Taste U): unter 65 Leben, hält 9 Sekunden, lädt danach 30 Sekunden.
+- **Superbombe** (Taste O): einmal je Einsatz nach dem sechsten Gegner, reißt mindestens drei Häuser um, wo so viele beieinander stehen.
+- **Zerstörung** (`js/zerstoerung.js`): Häuser, Fenster, Autos, Zäune, Hecken, Laternen, Tonnen. Jedes Ding merkt sich beim Bauen seine Dreiecke in den gemeinsamen Netzen.
