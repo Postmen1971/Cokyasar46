@@ -10,6 +10,7 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 - 30 Aufträge, davon 18 in Göppingen rund um die Karl-Schurz-Straße, die übrigen in Wald, Gebirge, Schnee, Wüste und Industrie, bei Tag, Nacht, Nebel, Regen, Sturm und Sandsturm
 - 7 Sturmangriffe mit großem Team, 8 Sturmwaffen von der Pistole bis zur Panzerfaust, dazu ein Artillerieschlag nach 7 Treffern in Serie
 - Überraschungen im Sturmangriff: Wachhunde und ein Hubschrauber, der Gegner am Seil absetzt und abgeschossen werden kann (`js/ueberraschung.js`)
+- Scharfes, ruhiges Bild durch zeitliche Hochrechnung (`js/bild.js`), federnde Kamera und Waffe, Hülsen und Einschusslöcher (`js/gefuehl.js`), Schlachtkulisse mit Rauchsäulen, Leuchtspuren und Flugzeugen (`js/stimmung.js`)
 - HDR-Licht mit automatischer Belichtung, filmisches Tone Mapping, weiche Schatten, Wolkenschatten und Oberflächen aus prozeduralem Rauschen
 - Punkte mit Serien, Medaillen und Bestenliste, gespeichert auf dem jeweiligen Gerät
 - Eigenes Team in Grün mit blauen Armbinden, Gegner in Schwarz mit roten
