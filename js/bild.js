@@ -16,7 +16,7 @@ vec3 s=texture2D(h,vec2(b.x,b.y)).rgb*wb.x*wb.y+texture2D(h,vec2(b.x,a.y)).rgb*w
 void main(){vec2 p=u*gi-j,m0=floor(p)+.5;vec3 s=vec3(0.),m1=s,m2=s,lo=vec3(9.),hi=vec3(-9.);float w=0.,best=0.,zn=1.;
 for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 o=vec2(float(x),float(y)),q=(m0+o)/gi;vec3 v=Y(N(texture2D(c,q).rgb));vec2 d=m0+o-p;float g=exp(-dot(d,d)*2.3);s+=v*g;w+=g;best=max(best,g);m1+=v;m2+=v*v;if(x*y==0){lo=min(lo,v);hi=max(hi,v);}zn=min(zn,texture2D(D,q).r);}
 s/=w;m1/=9.;m2=sqrt(max(m2/9.-m1*m1,0.));
-float A=1.;if(ak>0.){vec2 e=1./gi;A=(texture2D(O,u+e*vec2(-1.5,-.5)).r+texture2D(O,u+e*vec2(.5,-1.5)).r+texture2D(O,u+e*vec2(1.5,.5)).r+texture2D(O,u+e*vec2(-.5,1.5)).r)*.25;A=mix(1.,A,(1.-smoothstep(.9999,1.,zn))*ak);s*=A;m1*=A;m2*=A;lo*=A;hi*=A;}
+float A=1.;if(ak>0.){vec2 e=1./gi;A=(texture2D(O,u+e*vec2(-1.5,-.5)).r+texture2D(O,u+e*vec2(.5,-1.5)).r+texture2D(O,u+e*vec2(1.5,.5)).r+texture2D(O,u+e*vec2(-.5,1.5)).r)*.25;A=mix(1.,.34+.66*A,(1.-smoothstep(.9999,1.,zn))*ak);s*=A;m1*=A;m2*=A;lo*=A;hi*=A;}
 float wa=zn>nz?0.:1.;vec4 wq=vec4(u*2.-1.,zn*2.-1.,1.);wq=zn>nz?rp*wq:rw*wq;vec2 a=wq.xy/wq.w*.5+.5;
 float weg=length((a-u)*go);vec3 r=s;
 if(neu<.5&&a.x>0.&&a.x<1.&&a.y>0.&&a.y<1.){vec3 v=Y(H(a));float k=mix(1.5,1.05,clamp(weg*.06,0.,1.));vec3 l=max(m1-m2*k,lo-.02),t=min(m1+m2*k,hi+.02),mi=.5*(l+t),e=.5*(t-l)+1e-4,d=v-mi,q=abs(d/e);float f=max(q.x,max(q.y,q.z));if(f>1.)v=mi+d/f;
