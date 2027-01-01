@@ -1,3 +1,4 @@
+import {physikLaden} from './physik.js';
 import * as T from 'three';
 import * as W from './world.js';
 import {clamp,lerp,smooth} from './world.js';
@@ -74,7 +75,7 @@ class Fx{constructor(sc,n,L=1){this.p=[];this.l=[];for(let i=0;i<n;i++){const s=
 /* ---- Spiel ---- */
 let g=null,world=null,mode='lade',cur=0,busy=false;const pl={};
 const aimD=V(),X=V(),Y=V(),Z=V();const dirOf=(yaw,pit,o=V())=>o.set(Math.cos(yaw)*Math.cos(pit),Math.sin(pit),Math.sin(yaw)*Math.cos(pit));
-async function load(i){if(world&&world.id===i&&!world.used)return;busy=true;if(world)world.dispose();world=null;g=null;const w=new W.World(R,Q);const m=window.__lage?{...variante(MISSIONS[i],save),...window.__lage}:variante(MISSIONS[i],save);await w.build(m,makeSite(m));w.id=i;store();R.shadowMap.needsUpdate=true;world=w;busy=false}
+async function load(i){if(world&&world.id===i&&!world.used)return;busy=true;physikLaden();g?.z?.ende();if(world)world.dispose();world=null;g=null;const w=new W.World(R,Q);const m=window.__lage?{...variante(MISSIONS[i],save),...window.__lage}:variante(MISSIONS[i],save);await w.build(m,makeSite(m));w.id=i;store();R.shadowMap.needsUpdate=true;world=w;busy=false}
 function radio(k,force,wer){const t=RADIO[k]?pick(RADIO[k]):k;if(!g)return;if(g.rq.length>2&&!force)return;if(force)g.rq.length=0;g.rq.push([t,wer])}
 function radioTick(){if(!g||g.talk||!g.rq.length)return;const[t,wer]=g.rq.shift(),me=g;g.talk=true;const e=$('#funk');e.querySelector('b').textContent=wer?wer.name:'Kommando';e.classList.toggle('kam',!!wer);e.querySelector('p').textContent=t;e.classList.add('an');speak(t,()=>{e.classList.remove('an');setTimeout(()=>me.talk=false,350)},wer?.ton)}
 function begin(i){const w=world,m=w.m,S=w.S;w.used=1;const rf=RIFLES.find(r=>r.id===save.rifle),sc=SCOPES.find(s=>s.id===save.scope),sd=save.sd&&has('sd');
