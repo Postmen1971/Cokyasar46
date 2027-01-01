@@ -3,6 +3,8 @@ import * as T from 'three';
 import {BL,blMat,mesh} from './blender.js';
 import {clamp,lerp} from './world.js';
 import {sfx} from './sound.js';
+import {Stapel} from './vielfalt.js';
+import {Brut} from './troll.js';
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),rnd=(a,b)=>a+Math.random()*(b-a),wrap=a=>((a+Math.PI)%6.2832+6.2832)%6.2832-Math.PI;
 let nr=5000;
 export class Hund{
@@ -30,16 +32,19 @@ export class Heli{
     // Unscharfe Rotorscheibe
     const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d'),q=x.createRadialGradient(128,128,10,128,128,127);q.addColorStop(0,'rgba(20,22,24,.55)');q.addColorStop(.6,'rgba(20,22,24,.26)');q.addColorStop(.96,'rgba(20,22,24,.20)');q.addColorStop(1,'rgba(20,22,24,0)');x.fillStyle=q;x.fillRect(0,0,256,256);const t=new T.CanvasTexture(c);this.s=new T.Mesh(new T.CircleGeometry(6.2,40).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:T.DoubleSide}));this.s.position.set(.1,3.84,0);this.kp.add(this.s);
     this.U={L:8.2,W:2.6,H:3.5};this.heli=1;this.a=0;this.dead=1;v.visible=false;this.seile=[];for(const s of[-1,1]){const l=new T.Mesh(new T.CylinderGeometry(.025,.025,1,6).translate(0,-.5,0),new T.MeshStandardMaterial({color:'#1b1a18',roughness:1}));l.visible=false;g.w.scene.add(l);this.seile.push([l,s])}v.traverse(o=>{o.frustumCulled=o.isMesh?true:o.frustumCulled});g.w.scene.add(v)}
-  komm(x,z){const g=this.g,P=g.pl.p;this.zx=x;this.zz=z;this.ho=g.w.h(x,z)+15.5;const a=Math.atan2(z-P.z,x-P.x)+rnd(-.5,.5);this.p=V(x+Math.cos(a)*250,this.ho+34,z+Math.sin(a)*250);this.a=a+Math.PI;this.sp=0;this.ph='an';this.hp=12;this.dead=0;this.ab=[];this.n=4;this.wt=1.4;this.sz=3;this.v.visible=true;this.kp.rotation.set(0,0,0);this.v.scale.setScalar(1)}
+  komm(x,z){const g=this.g,P=g.pl.p;this.zx=x;this.zz=z;this.ho=g.w.h(x,z)+15.5;const a=Math.atan2(z-P.z,x-P.x)+rnd(-.5,.5);this.p=V(x+Math.cos(a)*250,this.ho+34,z+Math.sin(a)*250);this.a=a+Math.PI;this.sp=0;this.ph='an';this.last=null;this.team=0;this.hp=12;this.dead=0;this.ab=[];this.n=4;this.wt=1.4;this.sz=3;this.v.visible=true;this.kp.rotation.set(0,0,0);this.v.scale.setScalar(1)}
+  // Bringt einen Troll statt Soldaten
+  bring(x,z,t,team){this.komm(x,z);this.n=0;this.last=t;this.team=team;this.ho=this.g.w.h(x,z)+13+t.h;this.wt=.7}
   get da(){return this.v.visible}
-  treffer(d){if(this.dead)return false;this.hp-=d;this.wk=.12;if(this.hp>0)return false;this.dead=1;this.ph='sturz';this.vy=0;this.dr=rnd(1.6,2.4)*(Math.random()<.5?-1:1);for(const[l]of this.seile)l.visible=false;for(const s of this.ab)if(!s.dead)s.seil=0;return true}
+  treffer(d){if(this.dead)return false;this.hp-=d;this.wk=.12;if(this.hp>0)return false;this.dead=1;if(this.last){this.last.ank='fall';this.last=null}this.ph='sturz';this.vy=0;this.dr=rnd(1.6,2.4)*(Math.random()<.5?-1:1);for(const[l]of this.seile)l.visible=false;for(const s of this.ab)if(!s.dead)s.seil=0;return true}
   tick(dt){if(!this.v.visible)return;const g=this.g,A=this.A,p=this.p,w=g.w,C=g.cam.position;this.t=(this.t||0)+dt;
-    if(this.ph==='an'){const dx=this.zx-p.x,dz=this.zz-p.z,d=Math.hypot(dx,dz),v=Math.min(38,d*.55+.6);this.sp=lerp(this.sp,v,1-Math.exp(-dt*1.6));const a=Math.atan2(dz,dx);if(d>7)this.a+=wrap(a-this.a)*Math.min(1,dt*1.6);p.x+=dx/(d||1)*Math.min(d,this.sp*dt);p.z+=dz/(d||1)*Math.min(d,this.sp*dt);p.y=lerp(p.y,this.ho+Math.min(34,d*.16),1-Math.exp(-dt*1.2));if(d<1.6){this.ph='seil';A.sag2('heli')}}
-    else if(this.ph==='seil'){this.sp=lerp(this.sp,0,dt*2);p.y=this.ho+Math.sin(this.t*1.1)*.3;p.x=this.zx+Math.sin(this.t*.7)*.35;p.z=this.zz+Math.cos(this.t*.6)*.35;this.wt-=dt;if(this.wt<0&&this.n>0){const s=A.feinde.find(q=>q.frei);if(s){this.wt=1.15;this.n--;const e=this.n%2?1:-1,q=this.seilP(e);s.wieder(q.x,q.y-1.2,q.z,this.a);s.hp=1;s.frei=0;s.seil=1;s.seite=e;s.bahn=[];s.dest=null;s.ziel=null;s.stand=0;this.ab.push(s)}else this.wt=.5}
-      this.sz-=dt;if(this.sz<0&&!g.pl.tot){this.sz=this.fz>0?.11:rnd(2.2,3.6);if(!(this.fz>0))this.fz=7;this.fz--;const m=this.seilP(this.seiteZu());m.y-=.3;A.a.bord({rec:0,p:this.p,muzzle:()=>m.clone()},g.pl,.055)}if(this.n<=0&&!this.ab.some(s=>s.seil&&!s.dead)){this.ph='weg';this.wa=this.a+rnd(-.6,.6);this.wt=0}if(this.t>60)this.ph='weg'}
+    if(this.ph==='an'){const dx=this.zx-p.x,dz=this.zz-p.z,d=Math.hypot(dx,dz),v=Math.min(38,d*.55+.6);this.sp=lerp(this.sp,v,1-Math.exp(-dt*1.6));const a=Math.atan2(dz,dx);if(d>7)this.a+=wrap(a-this.a)*Math.min(1,dt*1.6);p.x+=dx/(d||1)*Math.min(d,this.sp*dt);p.z+=dz/(d||1)*Math.min(d,this.sp*dt);p.y=lerp(p.y,this.ho+Math.min(34,d*.16),1-Math.exp(-dt*1.2));if(d<1.6){this.ph='seil';if(!this.last)A.sag2('heli')}}
+    else if(this.ph==='seil'){this.sp=lerp(this.sp,0,dt*2);p.y=this.ho+Math.sin(this.t*1.1)*.3;p.x=this.zx+Math.sin(this.t*.7)*.35;p.z=this.zz+Math.cos(this.t*.6)*.35;this.wt-=dt;if(this.last&&this.wt<0){this.last.ank='fall';this.last.vy=0;this.last=null}if(this.wt<0&&this.n>0){const s=A.feinde.find(q=>q.frei);if(s){this.wt=1.15;this.n--;const e=this.n%2?1:-1,q=this.seilP(e);s.wieder(q.x,q.y-1.2,q.z,this.a);s.hp=1;s.frei=0;s.seil=1;s.seite=e;s.bahn=[];s.dest=null;s.ziel=null;s.stand=0;this.ab.push(s)}else this.wt=.5}
+      this.sz-=dt;if(this.sz<0&&!g.pl.tot&&!this.team){this.sz=this.fz>0?.11:rnd(2.2,3.6);if(!(this.fz>0))this.fz=7;this.fz--;const m=this.seilP(this.seiteZu());m.y-=.3;A.a.bord({rec:0,p:this.p,muzzle:()=>m.clone()},g.pl,.055)}if(!this.last&&this.n<=0&&!this.ab.some(s=>s.seil&&!s.dead)){this.ph='weg';this.wa=this.a+rnd(-.6,.6);this.wt=0}if(this.t>60)this.ph='weg'}
     else if(this.ph==='weg'){this.sp=lerp(this.sp,40,1-Math.exp(-dt*.5));this.a+=wrap((this.wa??this.a)-this.a)*dt;p.x+=Math.cos(this.a)*this.sp*dt;p.z+=Math.sin(this.a)*this.sp*dt;p.y+=dt*Math.min(7,this.sp*.3);if(Math.hypot(p.x-C.x,p.z-C.z)>330){this.v.visible=false;this.dead=1;sfx.rotor(0)}}
     else if(this.ph==='sturz'){this.vy-=6.5*dt;p.y+=this.vy*dt;p.x+=Math.cos(this.a)*5*dt;p.z+=Math.sin(this.a)*5*dt;this.a+=this.dr*dt;this.kp.rotation.x=lerp(this.kp.rotation.x,.45,dt);this.rn=(this.rn||0)-dt;if(this.rn<0){this.rn=.05;A.a.rauch(p.clone().add(V(0,2.6,0)))}const y=w.floor(p.x,p.z,p.y+1);if(p.y<y+.4){p.y=y-.2;this.ph='wrack';this.wt=0;A.a.absturz(p.clone(),this.a);this.r.visible=this.s.visible=false;this.kp.rotation.x=.22;sfx.rotor(0)}}
     else if(this.ph==='wrack'){this.wt+=dt;if(this.wt>40&&!A.imBild(p.x,p.y,p.z)){this.v.visible=false;this.r.visible=this.s.visible=true}}
+    if(this.last){const q=this.last;q.p.set(p.x+Math.cos(this.a)*.4,p.y+.2-q.h*1.08,p.z+Math.sin(this.a)*.4);q.yaw=this.a}
     // Kämpfer am Seil
     const nS=[0,0];for(const s of this.ab)if(s.seil){if(s.dead){s.seil=0;continue}nS[s.seite>0?1:0]=1;const q=this.seilP(s.seite),y=w.floor(q.x,q.z,s.p.y+.3);s.p.x=q.x;s.p.z=q.z;s.p.y-=dt*6.2;s.sp=0;s.cr=.4;if(s.p.y<=y+.05){s.p.y=y;s.seil=0;const f=A.frei_(q.x,q.z);s.p.x=f[0];s.p.z=f[1]}}
     this.seile.forEach(([l,e],i)=>{const an=this.ph==='seil'&&(this.n>0||nS[i]);l.visible=an;if(an){const q=this.seilP(e);l.position.copy(q);l.scale.y=Math.max(1,q.y-w.h(q.x,q.z))}});
@@ -50,10 +55,9 @@ export class Heli{
 }
 // Regie: wann kommt was
 export class Regie{
-  constructor(g,A){this.g=g;this.A=A;this.hunde=[];if(BL.p_hund)for(let i=0;i<3;i++){const h=new Hund(g,A);this.hunde.push(h);g.men.push(h)}if(BL.f_heli){this.heli=new Heli(g,A);g.truck.push(this.heli)}this.hz=rnd(14,24);this.fz=rnd(26,38);this.fl=0}
-  tick(dt){const g=this.g,A=this.A,P=g.pl.p;if(g.over)return;this.hz-=dt;this.fz-=dt;
-    if(this.hz<0&&this.hunde.length&&!g.pl.tot){this.hz=rnd(38,60);const n=Math.random()<.5?2:3;let k=0;const Z=A.ziel;for(const h of this.hunde){if(!h.frei||k>=n)continue;for(let i=0;i<16;i++){const[x,z]=A.frei_(Z.x+rnd(-28,28),Z.z+rnd(-28,28)),d=Math.hypot(x-P.x,z-P.z);if(d<24||d>95)continue;const y=g.w.floor(x,z,g.w.h(x,z)+.45);if(i<12&&A.imBild(x,y-.8,z))continue;h.los_(x,y,z,Math.atan2(P.z-z,P.x-x));k++;break}}if(k)A.sag2('hund');else this.hz=4}
-    if(this.fz<0&&this.heli&&!this.heli.da&&this.fl<=A.k/2+.6){const Z=A.ziel,Q=A.punkte[Math.min(A.k+1,A.punkte.length-1)];for(let i=0;i<20;i++){const f=rnd(.1,.7),x=lerp(Z.x,Q.x,f)+rnd(-9,9),z=lerp(Z.z,Q.z,f)+rnd(-9,9),d=Math.hypot(x-P.x,z-P.z);if(d<26||d>95||!this.platz(x,z))continue;this.heli.komm(x,z);this.fl++;this.fz=rnd(70,100);return}this.fz=3}
-    this.heli?.tick(dt)}
+  constructor(g,A){this.g=g;this.A=A;this.hunde=[];if(BL.p_hund)for(let i=0;i<3;i++){const h=new Hund(g,A);this.hunde.push(h);g.men.push(h)}if(BL.f_heli){this.heli=new Heli(g,A);g.truck.push(this.heli)}this.st=new Stapel(g,A,this);this.brut=new Brut(g,A,A.a)}
+  hunde_(){const g=this.g,A=this.A,P=g.pl.p;if(!this.hunde.length||this.hunde.some(h=>!h.frei))return false;const n=Math.random()<.5?2:3;let k=0;const Z=A.ziel;for(const h of this.hunde){if(k>=n)break;for(let i=0;i<16;i++){const[x,z]=A.frei_(Z.x+rnd(-28,28),Z.z+rnd(-28,28)),d=Math.hypot(x-P.x,z-P.z);if(d<24||d>95)continue;const y=g.w.floor(x,z,g.w.h(x,z)+.45);if(i<12&&A.imBild(x,y-.8,z))continue;h.los_(x,y,z,Math.atan2(P.z-z,P.x-x));k++;break}}if(k)A.sag2('hund');return k>0}
+  heli_(){const A=this.A,P=this.g.pl.p;if(!this.heli||this.heli.da)return false;const Z=A.ziel,Q=A.punkte[Math.min(A.k+1,A.punkte.length-1)];for(let i=0;i<24;i++){const f=rnd(.1,.7),x=lerp(Z.x,Q.x,f)+rnd(-9,9),z=lerp(Z.z,Q.z,f)+rnd(-9,9),d=Math.hypot(x-P.x,z-P.z);if(d<26||d>95||!this.platz(x,z))continue;this.heli.komm(x,z);return true}return false}
+  tick(dt){if(this.g.over)return;this.st.tick(dt);this.heli?.tick(dt);this.brut?.tick(dt)}
   platz(x,z){let ok=1;this.g.w.cols.near(x,z,4.5,c=>{if(!c.off&&c.y1-this.g.w.h(x,z)>2.4&&Math.hypot(c.x-x,c.z-z)<(c.r??Math.hypot(c.w,c.d))+2.2)ok=0});return ok}
 }

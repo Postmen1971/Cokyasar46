@@ -93,3 +93,15 @@ Waffen: Kalaschnikow, G-7, MG-5, MP-9, Flinte, P-17, Vorschlaghammer (modelliert
 - **Schutzschild** (Taste U): unter 65 Leben, hält 9 Sekunden, lädt danach 30 Sekunden.
 - **Superbombe** (Taste O): einmal je Einsatz nach dem sechsten Gegner, reißt mindestens drei Häuser um, wo so viele beieinander stehen.
 - **Zerstörung** (`js/zerstoerung.js`): Häuser, Fenster, Autos, Zäune, Hecken, Laternen, Tonnen. Jedes Ding merkt sich beim Bauen seine Dreiecke in den gemeinsamen Netzen.
+
+## Umdrehen
+
+Stick ganz nach unten ziehen: Ali dreht sich um und rennt zurück (in den Einstellungen abschaltbar). Halb nach unten: rückwärts gehen. Dazu ein Umdrehen-Knopf neben dem Stick, am PC Taste Y.
+
+## Jeder Start ist anders (`js/vielfalt.js`)
+
+Tageszeit, Wetter, Stellungen, Gegnertypen, Zusatzaufgabe und Angriffsweg werden bei jedem Start gewürfelt. Im Sturmangriff wechseln die Aufgaben je Punkt (einnehmen, Munition sprengen, Anführer, Unterlagen, Gefangener, Gegenangriff) und die Überraschungen (Artillerie, Panzerwagen, Hinterhalt, Nebel, Versorgungskiste, Hunde, Hubschrauber, Monster).
+
+## Trolle (`js/troll.js`, Modelle: `tools/blender/troll.py`)
+
+Drei Arten (Brocken, Steinriese, Hornbestie), 2,7 bis 7,4 m groß, auf beiden Seiten. Besonderheiten: Feuer, Panzer, Heilung. Ankunft im Rollkäfig, aus dem Hubschrauber oder aus dem Boden.

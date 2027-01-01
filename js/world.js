@@ -6,7 +6,7 @@ import {GLTFLoader} from './../lib/loaders/GLTFLoader.js';
 import {RGBELoader} from './../lib/loaders/RGBELoader.js';
 
 export const clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,smooth=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
-export function rng(s){s=(s*48271+11)%2147483647||7;const f=()=>(s=s*16807%2147483647)/2147483647;f.r=(a,b)=>a+(b-a)*f();f.pick=a=>a[Math.floor(f()*a.length)];return f}
+export function rng(s){s=(s*48271+11)%2147483647||7;const f=()=>(s=s*16807%2147483647)/2147483647;f.r=(a,b)=>a+(b-a)*f();f.pick=a=>a[Math.floor(f()*a.length)];f.saat=n=>{s=(n*48271+11)%2147483647||7};return f}
 let seed=1;const hash=(x,y)=>{let n=Math.sin(x*127.1+y*311.7+seed*17.17)*43758.5453;return n-Math.floor(n)};
 export const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,a=u*u*(3-2*u),b=v*v*(3-2*v);return lerp(lerp(hash(i,j),hash(i+1,j),a),lerp(hash(i,j+1),hash(i+1,j+1),a),b)};
 export const fbm=(x,y,o=5)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*noise(x,y);x=x*2.03+7.1;y=y*2.03+3.7;a*=.5}return s};
@@ -84,7 +84,7 @@ export class Hash{constructor(s){this.s=s;this.m=new Map}add(x,z,r,o){const s=th
 
 let nature=null,skyInfo=null;
 import {ladeBL} from './blender.js';
-export async function loadShared(){const bl=Promise.all(['f_truck','f_jeep','f_panzer','f_rad','a_0','a_1','a_2','g_sturm','g_ak','g_mg','g_mp','g_flinte','g_pistole','g_hammer','g_rakete','s_aus','s_geg','p_tonne','p_schuessel','p_sack','p_hund','f_heli'].map(ladeBL));const L=new GLTFLoader();const G=x=>new GLTFLoader().loadAsync('assets/models/'+x+'.glb'),[n,s,k,bw]=await Promise.all([L.loadAsync('assets/models/nature.glb'),Promise.all(['sm002','sm005','sm004','sm022','arme','anim'].map(G)),fetch('assets/sky/sky.json').then(r=>r.json()),fetch('assets/models/bewegung.json').then(r=>r.json())]);s.bew=bw;await bl;skyInfo=k;nature={};
+export async function loadShared(){const bl=Promise.all(['f_truck','f_jeep','f_panzer','f_rad','a_0','a_1','a_2','g_sturm','g_ak','g_mg','g_mp','g_flinte','g_pistole','g_hammer','g_rakete','s_aus','s_geg','p_tonne','p_schuessel','p_sack','p_hund','f_heli','t_brocken','t_stein','t_horn'].map(ladeBL));const L=new GLTFLoader();const G=x=>new GLTFLoader().loadAsync('assets/models/'+x+'.glb'),[n,s,k,bw]=await Promise.all([L.loadAsync('assets/models/nature.glb'),Promise.all(['sm002','sm005','sm004','sm022','arme','anim'].map(G)),fetch('assets/sky/sky.json').then(r=>r.json()),fetch('assets/models/bewegung.json').then(r=>r.json())]);s.bew=bw;await bl;skyInfo=k;nature={};
   n.scene.updateMatrixWorld(true);n.scene.traverse(o=>{if(o.isMesh){let q=o;while(q.parent&&!q.name.match(/^(pine|fir|sap|log|stump|grass|fern|ruin)/))q=q.parent;const g=o.geometry.clone();
     const P=g.attributes.position,a=new Float32Array(P.count*3),v=new T.Vector3;for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);v.toArray(a,i*3)}g.setAttribute('position',new T.BufferAttribute(a,3));g.computeBoundingSphere();g.computeBoundingBox();const nm=q.name.replace(/_\d+$/,'');(nature[nm]=nature[nm]||[]).push({g,mat:o.material.name})}});return s}
 export const natureParts=n=>nature[n];
