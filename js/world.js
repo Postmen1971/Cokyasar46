@@ -82,7 +82,10 @@ export const BIOME={
   schnee:{g:['snow','snow','rock'],sc:[.12,.07,.07],tree:.75,types:[3,3,4],grass:0,rock:'rock',amp:48,tint:[1,1,1],soldier:'#dfe4e8',dens:.005,snow:1},
   wueste:{g:['dune','desert','rockwarm'],sc:[.12,.16,.06],tree:0,types:[],grass:.05,dry:1,rock:'rockwarm',amp:30,tint:[1,1,1],soldier:'#b39a6e',dens:0},
   stadt:{g:['dirt','gravel','rock'],sc:[.2,.24,.1],tree:.05,types:[0,1,5],grass:.25,dry:1,rock:'concrete',amp:7,tint:[.62,.56,.47],soldier:'#6f6d60',dens:.0007},
-  industrie:{g:['scrub','mud','rock'],sc:[.18,.18,.1],tree:.28,types:[0,1,2,5],grass:.4,dry:1,rock:'granite',amp:14,tint:[.8,.78,.66],soldier:'#646a58',dens:.0022}};
+  industrie:{g:['scrub','mud','rock'],sc:[.18,.18,.1],tree:.28,types:[0,1,2,5],grass:.4,dry:1,rock:'granite',amp:14,tint:[.8,.78,.66],soldier:'#646a58',dens:.0022},
+  dschungel:{g:['forest','grass','scrub'],sc:[.24,.32,.11],tree:1.35,types:[0,1,2,3,3,4],grass:1,fern:1,rock:'granite',amp:18,tint:[.68,.82,.52],soldier:'#526348',dens:.010},
+  strand:{g:['dune','desert','rockwarm'],sc:[.18,.22,.07],tree:.22,types:[0,1,2],grass:.08,dry:1,rock:'rockwarm',amp:5,tint:[1.08,.96,.78],soldier:'#b6a078',dens:.0008},
+  metropolis:{g:['dirt','gravel','rock'],sc:[.2,.24,.1],tree:.015,types:[0,1,5],grass:.12,dry:1,rock:'concrete',amp:3,tint:[.72,.72,.68],soldier:'#62645b',dens:.001}};
 export const SIZE=640;const HS=SIZE/2,IMP=[[6.84,16.35],[6.52,13.55],[3.91,13.86],[5.16,18.84],[3.75,11.49],[2.22,2.88]];let treeG=null;
 
 export class Hash{constructor(s){this.s=s;this.m=new Map}add(x,z,r,o){const s=this.s;for(let i=Math.floor((x-r)/s);i<=Math.floor((x+r)/s);i++)for(let j=Math.floor((z-r)/s);j<=Math.floor((z+r)/s);j++){const k=i*73856+j;let a=this.m.get(k);a||this.m.set(k,a=[]);a.push(o)}}
