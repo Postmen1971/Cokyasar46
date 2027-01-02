@@ -4,6 +4,7 @@ import {clone} from './../lib/utils/SkeletonUtils.js';
 import {BL,blMat,mesh} from './blender.js';
 import {Builder,frame} from './build.js';
 import {clamp,lerp,smooth,patch,tex} from './world.js';
+const HANDY_=matchMedia('(pointer:coarse)').matches;
 let G0=null;const clips={};export const tints={};
 const BN={Hips:'Pelvis',Spine:'Spine',Spine1:'Spine1',Spine2:'Spine2',Neck:'Neck',Head:'Head'};for(const[k,q]of[['Left','L_'],['Right','R_']])Object.assign(BN,{[k+'Shoulder']:q+'Clavicle',[k+'Arm']:q+'UpperArm',[k+'ForeArm']:q+'Forearm',[k+'Hand']:q+'Hand',[k+'UpLeg']:q+'Thigh',[k+'Leg']:q+'Calf',[k+'Foot']:q+'Foot'});
 export const bones=r=>{const n={},o={};r.traverse(b=>{if(b.isBone||/^Bip01/.test(b.name))n[b.name.replace(/^Bip01_?/,'')]=b});for(const k in BN)o[k]=n[BN[k]];o.all=n;return o};
@@ -13,7 +14,7 @@ function entpacke(n,d){const i=s=>{const b=atob(s),u=new Uint8Array(b.length);fo
 const GANG=['Idle','Gehen','Rennen','Schleichen','Zielen','Hocke'];
 export function initSoldier(g){G0=g;for(const a of g[5].animations)clips[a.name]=a;for(const n in g.bew)clips[n]=entpacke(n,g.bew[n]);for(const n of SK){tex(n);tex(n+'_n',false)}for(const n of['arme'])tex(n),tex(n+'_n',false);for(const n of[...SK,'arme'])for(const q of[n,n+'_n']){const t=tex(q);t.flipY=false;t.wrapS=t.wrapT=T.ClampToEdgeWrapping}}
 export const soldierSource=()=>G0;
-export function mat(sk,c,o={}){return tints[sk+c]??=(()=>{const m=new T.MeshStandardMaterial({map:tex(sk),normalMap:tex(sk+'_n',false),roughness:.84,envMapIntensity:.8});m.userData.tint={value:new T.Color(c).multiplyScalar(1.55)};return patch(m,{k:'sol',leaf:.35,mask:1,...o})})()}
+export function mat(sk,c,o={}){return tints[sk+c]??=(()=>{const m=new (HANDY_?T.MeshStandardMaterial:T.MeshPhysicalMaterial)({map:tex(sk),normalMap:tex(sk+'_n',false),normalScale:new T.Vector2(.94,.94),roughness:.84,metalness:0,...(HANDY_?{}:{clearcoat:.045,clearcoatRoughness:.82}),envMapIntensity:.78});m.userData.tint={value:new T.Color(c).multiplyScalar(1.22)};return patch(m,{k:'sol',leaf:.35,mask:1,...o})})()}
 const F2=(u,v,w)=>[w,v,-u];let rifleG=null;export function curl(b,side,k=1,trig=0){for(const f of[1,2,3,4])for(const q of['','1','2']){const o=b.all[side+'_Finger'+f+q];if(o)o.rotation.z+=CURL*(q?1.05:.7)*k*(trig&&f===1?.35:1)}for(const q of['','1','2']){const o=b.all[side+'_Finger0'+q];if(o)o.rotation.z+=CURL*.35*k}}
 let CURL=-1;
 export function rifle(id='sturm'){const X=BL['g_'+id];if(X){const G=new T.Group,m=blMat('g_'+id,{nosnow:1}),n=new T.Group,f=mesh(X.fern,m);for(const k of['koerper','mag','bolt']){const o=mesh(X[k],m);o.castShadow=false;n.add(o)}n.visible=false;G.add(n,f);G.nah=n;G.fern=f;return G}if(!rifleG){const b=new Builder,I=new T.Matrix4,ext=(m,pts,w,c,bv=.004)=>{const g=new T.ExtrudeGeometry(new T.Shape(pts.map(p=>new T.Vector2(...p))),{depth:w-2*bv,bevelEnabled:true,bevelSize:bv,bevelThickness:bv,bevelSegments:2,curveSegments:6});g.translate(0,0,-w/2+bv);g.rotateY(Math.PI/2);b.geo(m,g,I,c)},cy=(m,u0,u1,r0,r1,y,c,n=14)=>{const g=new T.CylinderGeometry(r1,r0,u1-u0,n);g.rotateX(-Math.PI/2);b.geo(m,g,new T.Matrix4().setPosition(0,y,-(u0+u1)/2),c)};const K='#202120',D='#2a2b29';
