@@ -59,6 +59,47 @@ table{border-collapse:collapse;margin-top:10px;min-width:min(400px,80vw);font-va
 #ziel strong{display:block;font-size:22px;line-height:1.1;margin-top:3px;color:#ffcf5a}.med{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:7px;vertical-align:-1px}.rek{color:var(--signal);font-size:14px;margin:0 0 6px}
 .zwei{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(220px,.8fr);gap:34px;width:100%;max-width:980px;align-items:start}.punkte p{margin:2px 0}.gross{font-size:clamp(34px,10vh,56px);line-height:1;color:#ffcf5a;font-weight:700}.punkte ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:n}.punkte li{counter-increment:n;display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--linie);font-size:14px}.punkte li:before{content:counter(n);color:var(--matt);width:14px}.punkte li span{margin-left:auto;color:var(--matt)}.punkte li.an{color:#ffcf5a}.hoch .zwei{grid-template-columns:1fr}
 #ende{padding-bottom:78px!important}#ende .kn{position:fixed!important;left:0;right:0;bottom:0;margin:0;padding:10px max(8vw,env(safe-area-inset-left)) max(12px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,10,7,.96) 35%);display:flex;gap:10px;flex-wrap:wrap}
+
+/* Cinematic refresh: Invasion Bodenfeld */
+:root{--signal:#e2ad45;--papier:#f0eee3;--matt:#b6b8aa;--linie:rgba(232,230,216,.2)}
+#titel,#menu,#brief{background-color:#090d0d}
+#titel:before,#menu:before,#brief:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 72% 45%,rgba(209,143,54,.13),transparent 42%),linear-gradient(115deg,rgba(5,9,10,.24),transparent 48%,rgba(4,8,9,.3));}
+#titel>* ,#menu>* ,#brief>*{position:relative;z-index:1}
+#titel{background-image:linear-gradient(90deg,rgba(4,8,10,.78),rgba(4,8,10,.22) 62%,rgba(4,8,10,.18)),linear-gradient(0deg,rgba(4,8,10,.84),transparent 55%),url(assets/cover.webp);background-position:center;background-size:cover}
+#titel img{filter:drop-shadow(0 8px 24px rgba(0,0,0,.7));max-width:90vw}
+#titel p{max-width:39ch;color:#f1f0e9;text-shadow:0 2px 12px #000}
+#titel .kn button{border-radius:3px;letter-spacing:.045em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .18s,filter .18s}
+#titel .kn button:active,.kn button:active{transform:translateY(1px);filter:brightness(1.15)}
+#titel .kn .haupt{background:linear-gradient(135deg,#e1a83c,#a96b24);color:#17130a;border:1px solid rgba(255,225,155,.45)}
+#menu{background-image:linear-gradient(90deg,rgba(5,8,8,.96),rgba(5,8,8,.83) 56%,rgba(5,8,8,.68)),url(assets/cover.webp);background-size:cover;background-position:center}
+#menu header{padding-bottom:8px;border-bottom:1px solid rgba(226,173,69,.28)}
+#menu nav{gap:clamp(12px,2.4vw,25px);border-color:rgba(226,173,69,.25)}
+#menu nav button{font-weight:650;letter-spacing:.025em;transition:color .2s,border-color .2s}
+#menu nav button.an{color:#f6d28a}
+.akte{padding:clamp(10px,2vh,22px);background:linear-gradient(145deg,rgba(27,34,29,.82),rgba(9,13,12,.64));border:1px solid rgba(226,173,69,.22);box-shadow:0 18px 48px rgba(0,0,0,.2)}
+.ort{text-transform:uppercase;letter-spacing:.14em;font-weight:700;color:#e7b958}
+.akte h2{margin-top:5px;text-shadow:0 3px 14px #000}
+.bef{color:#e1e1d7}
+.liste{background:rgba(7,11,10,.64);border:1px solid rgba(232,230,216,.12)}
+.liste button{transition:background .18s,border-color .18s}
+.liste button.an{background:linear-gradient(90deg,rgba(226,173,69,.23),rgba(226,173,69,.05));box-shadow:inset 3px 0 #e2ad45}
+.liste button:not(:disabled):active{background:rgba(226,173,69,.2)}
+.kn button{border-radius:2px;letter-spacing:.02em;transition:background .18s,transform .18s}
+.kn button:first-child{background:linear-gradient(135deg,#e2ad45,#bd812e);box-shadow:0 5px 18px rgba(0,0,0,.24)}
+#brief{background-image:linear-gradient(90deg,rgba(5,8,8,.96),rgba(5,8,8,.78) 65%,rgba(5,8,8,.55)),url(assets/cover.webp);background-size:cover;background-position:center}
+#brief:after{content:"EINSATZBRIEFING  /  BODENFELD";position:absolute;right:5vw;bottom:4vh;color:rgba(240,238,227,.38);font-size:11px;letter-spacing:.2em}
+#brief .ort{font-size:12px}
+#brief h2{font-size:clamp(28px,5.2vh,48px);letter-spacing:.015em}
+#brief .tx{color:#e8e8df;border-left:2px solid var(--signal);padding-left:16px}
+#ziel,#funk,#tipp,#nutz{backdrop-filter:blur(8px)}
+#ziel{padding:10px 13px;background:linear-gradient(110deg,rgba(8,13,12,.76),rgba(8,13,12,.28));border-left:2px solid var(--signal)}
+#leben{height:6px;border:1px solid rgba(255,255,255,.25);box-shadow:0 2px 12px #000}
+#leben:after{background:linear-gradient(90deg,#9d3425,#e2ad45)}
+#mag b{font-variant-numeric:tabular-nums;text-shadow:0 2px 12px #000}
+#funk{padding:10px 16px;background:linear-gradient(90deg,transparent,rgba(5,10,11,.76),transparent);border-bottom:1px solid rgba(226,173,69,.35)}
+.b{box-shadow:0 4px 16px rgba(0,0,0,.25);backdrop-filter:blur(5px)}
+@media(max-width:700px){#titel{background-position:60% center}#titel img{width:min(72vw,55vh)}.akte{padding:12px}.auf{gap:12px}#brief:after{display:none}}
+@media(prefers-reduced-motion:no-preference){#titel:before{animation:cinematicGlow 11s ease-in-out infinite alternate}@keyframes cinematicGlow{from{opacity:.55}to{opacity:1}}}
 </style>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script></head>
 <body data-m="lade"><canvas id="c"></canvas><canvas id="hud"></canvas><div id="knoepfe"></div>
