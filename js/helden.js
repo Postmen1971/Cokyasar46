@@ -21,7 +21,7 @@ export class Helden{
   super(){if(this.bombe!==1)return;const p=this.a.ziel();if(!p)return;this.bombe=2;this.a.abwurf(p);this.a.funk('Superbombe fällt! Alle in Deckung!');this.a.knoepfe()}
   // Schaden abfangen; true = nichts kommt durch
   fang(d,s){if(this.st<=0)return false;this.schild-=d;this.tr=1;const p=this.g.pl.p;if(s?.p)mat.uniforms.hd.value.set(s.p.x-p.x,.25,s.p.z-p.z).normalize();sfx.schild(2);if(this.schild<=0)this.st=Math.min(this.st,.01);return true}
-  tick(dt){const g=this.g,p=g.pl,u=mat.uniforms;
+  tick(dt){const g=this.g,p=g.pl,u=mat.uniforms;if(g.sz)return;
     if(!this.bombe&&g.kills>AB){this.bombe=1;sfx.ui();navigator.vibrate?.([60,40,60]);this.a.funk('Superbombe ist bereit, Ali! Such dir ein Ziel und geh auf Abstand!');g.pk.pop.unshift({t:'Superbombe bereit!',l:3.5,c:'#ff7a4a'});this.a.knoepfe()}
     if(this.hz>0){this.hz-=dt/1.1;p.hp=Math.min(100,p.hp+dt*95);p.hurt*=Math.exp(-dt*6);if(this.hz<=0){this.hz=0;p.hp=100;g.hurtSaid=0;this.a.knoepfe()}}
     if(this.st>0){this.st-=dt;if(p.tot)this.st=0;if(this.st<=0){this.st=0;this.pause=PAUSE;sfx.schild(0);this.a.knoepfe()}}else if(this.pause>0&&(this.pause-=dt)<=0)this.a.knoepfe();

@@ -13,7 +13,10 @@ Lokal braucht es einen kleinen Webserver, zum Beispiel `python3 -m http.server` 
 - Scharfes, ruhiges Bild durch zeitliche Hochrechnung (`js/bild.js`), federnde Kamera und Waffe, Hülsen und Einschusslöcher (`js/gefuehl.js`), Schlachtkulisse mit Rauchsäulen, Leuchtspuren und Flugzeugen (`js/stimmung.js`)
 - Lebendiges Bodenfeld: plastische Fenster mit Spiegelung des Himmels, Klappläden, vereinzelt ein Blumenkasten, abends beleuchtete Fenster (`js/pracht.js`)
 - Sieben Autoformen mit spiegelndem Lack (`tools/blender/autos2.py`), vier Sorten Gegner (`sold3.py`)
-- Orks mit Schwert und Schild, ein feuerspeiender Drache und ein Phönix, der Ali heilt (`js/fabel.js`, `tools/blender/monster2.py`)
+- Mittendrin: Anflug im Hubschrauber, Erwachen nach einer Explosion, Ausbruch aus der Deckung, umgeworfen werden, Zweikampf Mann gegen Mann (`js/szene.js`)
+- Geschichte und Gespräche: rund 300 aufgenommene Sätze von Wolf, Bär, Falke, Luchs, Kommando, General Voss und den Gegnern, ohne ständige Wiederholung (`js/drehbuch.js`, `js/funk.js`)
+- Gefangene Wesen bewachen Punkte. Wer das Halsband zerstört, befreit sie, dann kämpfen sie für Ali. Endgegner ist der Drache, der Phönix rettet Ali einmal (`js/waechter.js`, `js/fabel.js`)
+- Musik, die mit dem Gefecht mitgeht, live im Gerät erzeugt (`js/musik.js`)
 - Ungeheuer auf echtem Menschenkörper (Grundkörper MakeHuman, CC0), in Blender geformt und gebacken (`tools/blender/mensch`)
 - Trümmer, Autos und Hausteile fallen mit Jolt Physics (`js/physik.js`, `lib/jolt`, MIT)
 - HDR-Licht mit automatischer Belichtung, filmisches Tone Mapping, weiche Schatten, Wolkenschatten und Oberflächen aus prozeduralem Rauschen
